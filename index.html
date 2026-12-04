@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAEDALUS, bureau d’automatisation</title>
+<meta name="description" content="Relances de devis, factures, demandes clients : DAEDALUS automatise vos tâches répétitives avec les outils que vous utilisez déjà.">
+<meta name="theme-color" content="#060407">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 24 24"><path d="M3 3h18v18H7V7h10v10h-6v-6h2"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2a8.5 8.5 0 1 1 15.8-4.3Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 9h18M3 15h18"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3ZM9 8h6M9 12h6M9 16h3"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13h5l1.5 2.5h5L16 13h5M5.5 5h13L21 13v6H3v-6l2.5-8Z"/></symbol>
+  <symbol id="i-user-check" viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 3.5 1.1M16 18l2 2 4-4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+  <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7ZM14 3v5h5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7ZM14 3v5h5M10 13h6M10 17h4"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0V8ZM12 18v4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 4 3 6-8"/></symbol>
+</svg>
+
+<div class="page">
+  <div class="lumiere lumiere--halo" aria-hidden="true"></div>
+  <div class="lumiere lumiere--coeur" aria-hidden="true"></div>
+  <div class="lumiere lumiere--cote" aria-hidden="true"></div>
+  <div class="lumiere lumiere--bas" aria-hidden="true"></div>
+
+  <div class="contenu">
+    <header class="conteneur entete">
+      <a href="/" class="logo" aria-label="DAEDALUS, accueil">
+        <svg class="ico" style="stroke-width:2"><use href="#i-logo"/></svg><span>DAEDALUS</span>
+      </a>
+      <div class="entete__actions">
+        <a class="btn-icone" data-whatsapp href="#" aria-label="Écrivez-nous sur WhatsApp"><svg class="ico" style="stroke:currentColor"><use href="#i-wa"/></svg></a>
+        <a class="btn btn--rose btn--petit entete__cta" href="besoin.html">Décrire mon besoin</a>
+        <button class="btn-icone" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu" data-menu-ouvrir><svg class="ico" style="stroke:currentColor;stroke-width:1.8"><use href="#i-menu"/></svg></button>
+      </div>
+    </header>
+
+    <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="menu__haut">
+        <a href="/" class="logo"><svg class="ico" style="stroke-width:2"><use href="#i-logo"/></svg><span>DAEDALUS</span></a>
+        <button class="btn-icone" type="button" aria-label="Fermer le menu" data-menu-fermer><svg class="ico" style="stroke:currentColor;stroke-width:1.8"><use href="#i-close"/></svg></button>
+      </div>
+      <nav aria-label="Navigation principale">
+        <a href="#cas" data-menu-lien>Ce que nous automatisons</a>
+        <a href="#methode" data-menu-lien>Comment ça marche</a>
+        <a href="#bureau" data-menu-lien>Qui sommes-nous</a>
+      </nav>
+      <div class="menu__bas">
+        <a class="btn btn--rose" href="besoin.html">Décrire mon besoin</a>
+        <a class="btn btn--verre" data-whatsapp href="#"><svg class="ico"><use href="#i-wa"/></svg>WhatsApp</a>
+      </div>
+    </div>
+
+    <main>
+      <section class="conteneur hero">
+        <h1 class="h1"><span class="grad-blanc">Vous refaites la tâche,</span><span class="grad-rose">on l’automatise.</span></h1>
+        <p class="chapeau">Relances de devis, factures, demandes clients&#8239;: nous automatisons vos tâches répétitives avec les outils que vous utilisez déjà.</p>
+        <div class="boutons">
+          <a class="btn btn--rose" href="besoin.html">Décrire mon besoin</a>
+          <a class="btn btn--verre" href="#calcul"><svg class="ico"><use href="#i-clock"/></svg>Calculer mon temps perdu</a>
+        </div>
+
+        <div class="tableau" id="calcul">
+          <div class="tableau__bloc tableau__bloc--activite">
+            <p class="tableau__titre"><span class="point" aria-hidden="true"></span>Cette semaine, sans vous<span class="exemple">Exemple type</span></p>
+            <ul class="activite">
+              <li><span class="pastille-ico"><svg class="ico"><use href="#i-send"/></svg></span><span class="activite__texte"><strong>Relance envoyée</strong><span>Devis de rénovation, sans réponse depuis 3 jours</span></span><span class="etat">Automatique</span></li>
+              <li><span class="pastille-ico"><svg class="ico"><use href="#i-receipt"/></svg></span><span class="activite__texte"><strong>Facture rapprochée</strong><span>Commande et paiement retrouvés, document classé</span></span><span class="etat">Conforme</span></li>
+              <li><span class="pastille-ico"><svg class="ico"><use href="#i-inbox"/></svg></span><span class="activite__texte"><strong>Demande triée</strong><span>Formulaire du site, transmis à la bonne personne</span></span><span class="etat">Triée</span></li>
+              <li class="focus"><span class="pastille-ico"><svg class="ico"><use href="#i-user-check"/></svg></span><span class="activite__texte"><strong>Écart à valider</strong><span>Montant différent du bon de commande</span></span><span class="etat etat--rose">Pour vous</span></li>
+            </ul>
+          </div>
+          <div class="tableau__bloc tableau__bloc--calcul" data-calculateur>
+            <p class="tableau__titre">Temps rendu</p>
+            <div class="compteur">
+              <span class="compteur__label" id="lbl-min">Minutes par tâche</span>
+              <span class="compteur__ctrl" role="group" aria-labelledby="lbl-min">
+                <button type="button" data-moins="minutes" aria-label="Moins de minutes">−</button>
+                <span class="compteur__val" data-val="minutes">15</span>
+                <button type="button" data-plus="minutes" aria-label="Plus de minutes">+</button>
+              </span>
+            </div>
+            <div class="compteur">
+              <span class="compteur__label" id="lbl-fois">Fois par semaine</span>
+              <span class="compteur__ctrl" role="group" aria-labelledby="lbl-fois">
+                <button type="button" data-moins="fois" aria-label="Moins de fois">−</button>
+                <span class="compteur__val" data-val="fois">12</span>
+                <button type="button" data-plus="fois" aria-label="Plus de fois">+</button>
+              </span>
+            </div>
+            <p class="resultat grad-rose" aria-live="polite"><span data-val="heures">135</span>&#8239;h</p>
+            <p class="resultat__detail">par an, soit environ <span data-val="jours">19</span> journées de 7&#8239;h sur 45 semaines.</p>
+            <a class="lien-rose" href="besoin.html" data-joindre-calcul>Joindre ce calcul à ma demande</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="conteneur outils">
+        <p class="petit secondaire">Branché sur les outils que vous utilisez déjà</p>
+        <ul class="pastilles">
+          <li><svg class="ico"><use href="#i-mail"/></svg>Gmail et Outlook</li>
+          <li><svg class="ico"><use href="#i-calendar"/></svg>Google Agenda</li>
+          <li><svg class="ico"><use href="#i-sheet"/></svg>Excel et Google Sheets</li>
+          <li><svg class="ico"><use href="#i-file"/></svg>Notion</li>
+          <li><svg class="ico"><use href="#i-wa"/></svg>WhatsApp Business</li>
+        </ul>
+      </section>
+
+      <section class="conteneur section" id="cas">
+        <div class="section__tete">
+          <h2 class="h2 grad-blanc">Ce que nous automatisons</h2>
+          <p>Des exemples types. Vous gardez toujours la main sur ce qui compte.</p>
+        </div>
+        <div class="rangee">
+          <article class="carte carte--cas">
+            <span class="tuile"><svg class="ico"><use href="#i-send"/></svg></span>
+            <div><p class="categorie">Commercial</p><h3 class="h3">Relancer un devis</h3><p>Sans réponse au bout de trois jours, la relance part seule, signée de votre nom.</p></div>
+            <div class="mini">
+              <span class="secondaire">Objet</span>
+              <strong>Suite à notre devis</strong>
+              <span class="mini__barre" style="width:92%"></span><span class="mini__barre" style="width:74%"></span>
+              <span class="badge">Envoyé au 3<sup>e</sup> jour</span>
+            </div>
+            <p class="garde"><svg class="ico"><use href="#i-check"/></svg>Vous gardez la main sur les clients sensibles.</p>
+          </article>
+          <article class="carte carte--cas">
+            <span class="tuile"><svg class="ico"><use href="#i-receipt"/></svg></span>
+            <div><p class="categorie">Gestion</p><h3 class="h3">Rapprocher une facture</h3><p>Chaque facture est comparée à la commande et au paiement. Vous ne voyez que les écarts.</p></div>
+            <div class="mini">
+              <span class="mini__ligne"><svg class="ico"><use href="#i-check"/></svg>Facture reçue</span>
+              <span class="mini__ligne"><svg class="ico"><use href="#i-check"/></svg>Bon de commande retrouvé</span>
+              <span class="mini__ligne"><svg class="ico"><use href="#i-check"/></svg>Paiement identifié</span>
+            </div>
+            <p class="garde"><svg class="ico"><use href="#i-check"/></svg>Vous validez chaque écart.</p>
+          </article>
+          <article class="carte carte--cas">
+            <span class="tuile"><svg class="ico"><use href="#i-inbox"/></svg></span>
+            <div><p class="categorie">Service client</p><h3 class="h3">Orienter une demande</h3><p>Les messages du site et des e-mails arrivent triés chez la bonne personne.</p></div>
+            <div class="mini">
+              <span class="mini__route"><span>Demande de devis</span><span>Commercial</span></span>
+              <span class="mini__route"><span>Retour produit</span><span>Après-vente</span></span>
+              <span class="mini__route"><span>Question sur une facture</span><span>Gestion</span></span>
+            </div>
+            <p class="garde"><svg class="ico"><use href="#i-check"/></svg>La réponse reste écrite par vous.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="conteneur section" id="methode">
+        <div class="section__tete"><h2 class="h2 grad-blanc">Comment ça marche</h2></div>
+        <ol class="rangee etapes">
+          <li class="carte"><div class="etape__haut"><span class="numero">1</span><svg class="ico"><use href="#i-phone"/></svg></div><h3>L’appel</h3><p>30 min, gratuit. Vous nous montrez la tâche telle qu’elle se fait.</p></li>
+          <li class="carte"><div class="etape__haut"><span class="numero">2</span><svg class="ico"><use href="#i-file-text"/></svg></div><h3>La proposition</h3><p>Un prix, un délai et la façon de mesurer le résultat.</p></li>
+          <li class="carte"><div class="etape__haut"><span class="numero">3</span><svg class="ico"><use href="#i-plug"/></svg></div><h3>La mise en place</h3><p>Testée sur un vrai dossier, puis branchée sur vos outils.</p></li>
+          <li class="carte"><div class="etape__haut"><span class="numero">4</span><svg class="ico"><use href="#i-chart"/></svg></div><h3>Le suivi</h3><p>Nous mesurons le temps gagné et ajustons si besoin.</p></li>
+        </ol>
+        <p class="tarif">Tarif à partir de <span class="vide" data-fill="tarif"></span> par automatisation.</p>
+      </section>
+
+      <section class="conteneur section" id="bureau">
+        <div class="section__tete">
+          <h2 class="h2 grad-blanc">Deux associés, pas un call center</h2>
+          <p>Hippolyte et Gabriel. Du premier appel au suivi, vous parlez toujours à l’un de nous deux.</p>
+        </div>
+        <div class="associes">
+          <figure class="carte associe"><div class="photo" data-photo="hippolyte">Photo</div><figcaption><strong>Hippolyte</strong><span class="vide" data-fill="role_hippolyte"></span></figcaption></figure>
+          <figure class="carte associe"><div class="photo" data-photo="gabriel">Photo</div><figcaption><strong>Gabriel</strong><span class="vide" data-fill="role_gabriel"></span></figcaption></figure>
+        </div>
+      </section>
+
+      <section class="conteneur final">
+        <h2 class="h1"><span class="grad-blanc">Apportez-nous</span><span class="grad-rose">un vrai dossier.</span></h2>
+        <p class="secondaire">Montrez-nous comment une tâche passe d’une personne à l’autre. On choisit ensemble le premier cas à automatiser.</p>
+        <div class="boutons">
+          <a class="btn btn--rose" href="besoin.html">Réserver 30 min</a>
+          <a class="btn btn--verre" data-whatsapp href="#"><svg class="ico"><use href="#i-wa"/></svg>Nous écrire sur WhatsApp</a>
+        </div>
+        <p class="petit secondaire" style="margin-top:16px">Gratuit, en visio ou par téléphone.</p>
+      </section>
+    </main>
+
+    <footer class="pied">
+      <div class="conteneur pied__in">
+        <strong>DAEDALUS</strong>
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="confidentialite.html">Confidentialité</a>
+        <span>SIRET <span class="vide" data-fill="siret"></span></span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script src="assets/js/a-completer.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
