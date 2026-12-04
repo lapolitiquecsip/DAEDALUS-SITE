@@ -22,7 +22,8 @@ Les photos vont dans `assets/img/` (carrées, 600 × 600 px minimum), puis leur 
 
 Dans le même fichier :
 
-- **`webhook`** : l’adresse de votre application interne qui reçoit chaque demande, en `POST` JSON. Champs envoyés : `source`, `date`, `pour`, `activite`, `taches`, `description`, `minutes_par_tache`, `fois_par_semaine`, `heures_par_an`, `outils`, `outils_autre`, `prenom`, `nom`, `email`, `entreprise`, `telephone`, `consentement`. L’application doit accepter les requêtes venant du domaine du site (CORS). Sans webhook, rien n’est envoyé (la demande s’affiche dans la console du navigateur).
+- **`firebaseProjet` / `firebaseCle`** : déjà remplis. Chaque demande du questionnaire est créée comme fiche « Nouveau lead · Site externe » dans Clients & CRM de l’app interne (collection Firestore `clients`). Les règles Firestore (dépôt DAEDALUS-app-, fichier `firestore.rules`) n’autorisent le site qu’à créer une fiche, jamais à lire.
+- **`webhook`** (optionnel, si Firebase n’est pas utilisé) : l’adresse de votre application interne qui reçoit chaque demande, en `POST` JSON. Champs envoyés : `source`, `date`, `pour`, `activite`, `taches`, `description`, `minutes_par_tache`, `fois_par_semaine`, `heures_par_an`, `outils`, `outils_autre`, `prenom`, `nom`, `email`, `entreprise`, `telephone`, `consentement`. L’application doit accepter les requêtes venant du domaine du site (CORS). Sans webhook, rien n’est envoyé (la demande s’affiche dans la console du navigateur).
 - **`reservation`** : le lien de votre page de prise de rendez-vous synchronisée avec vos agendas (Cal.com, agenda de réservation Google Agenda, Calendly…). Elle s’affiche à la dernière étape, avec le nom et l’e-mail pré-remplis quand l’outil le permet. Sans lien, la dernière étape indique que vous recontactez la personne par e-mail.
 
 ## Voir le site en local

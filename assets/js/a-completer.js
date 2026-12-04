@@ -35,6 +35,10 @@ window.DAEDALUS = {
    * reservation : lien de votre page de prise de rendez-vous qui suit vos agendas
    *           (Cal.com, Google Agenda « agenda de réservation », Calendly…). Affichée dans le questionnaire.
    */
+  // Base de l'app interne (Firebase) : chaque demande devient une fiche « Nouveau lead » dans Clients & CRM.
+  // Ces deux valeurs sont publiques par nature ; la sécurité est assurée par les règles Firestore.
+  firebaseProjet: "daedalus-interne",
+  firebaseCle: "AIzaSyC1PrnUkmlOiX-fUVaiS0tBgkO-Z8qlsPM",
   webhook: "",
   reservation: ""
 };

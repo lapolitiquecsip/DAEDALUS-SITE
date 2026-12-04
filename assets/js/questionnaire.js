@@ -104,13 +104,63 @@
     document.title = titre + ', DAEDALUS';
   }
 
+  function synthese() {
+    var l = [
+      'Questionnaire du site, ' + new Date().toLocaleString('fr-FR'),
+      'Pour : ' + (d.pour === 'entreprise' ? 'son entreprise' : 'lui-même (particulier)'),
+      (d.pour === 'entreprise' ? 'Activité : ' : 'Domaine : ') + (d.activite || '—'),
+      'Tâches : ' + (d.taches.join(', ') || '—'),
+      'Temps estimé : ' + d.minutes + ' min × ' + d.fois + ' fois/semaine ≈ ' + heures() + ' h/an',
+      'Outils : ' + ([].concat(d.outils, d.outils_autre ? [d.outils_autre] : []).join(', ') || '—'),
+      'Consentement RGPD : oui'
+    ];
+    return l.join('\n');
+  }
+
+  function versFirestore(doc) {
+    var f = {};
+    Object.keys(doc).forEach(function (k) {
+      var v = doc[k];
+      if (Array.isArray(v)) f[k] = { arrayValue: {} };
+      else if (typeof v === 'number') f[k] = { integerValue: String(v) };
+      else f[k] = { stringValue: String(v) };
+    });
+    return { fields: f };
+  }
+
   function envoyer() {
+    var nomComplet = (d.prenom + ' ' + d.nom).trim();
+    if (C.firebaseProjet && C.firebaseCle) {
+      var id = 'client-site-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+      var fiche = {
+        id: id,
+        name: (d.pour === 'entreprise' && d.entreprise ? d.entreprise + ' (' + nomComplet + ')' : nomComplet).slice(0, 120),
+        type: d.pour === 'entreprise' ? 'Entreprise' : 'Particulier',
+        summary: d.description.slice(0, 4000),
+        aiSummary: synthese().slice(0, 4000),
+        owner: 'Nous 2',
+        status: 'Nouveau lead',
+        email: d.email.slice(0, 200),
+        phone: d.telephone.slice(0, 40),
+        company: d.entreprise.slice(0, 160),
+        budget: '',
+        timeline: '',
+        source: 'Site externe',
+        interviews: [],
+        createdAt: Date.now()
+      };
+      var url = 'https://firestore.googleapis.com/v1/projects/' + C.firebaseProjet +
+        '/databases/(default)/documents/artifacts/daedalus-internal-app/public/data/clients?documentId=' +
+        encodeURIComponent(id) + '&key=' + C.firebaseCle;
+      return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(versFirestore(fiche)) })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); });
+    }
     var charge = {
       source: 'site', date: new Date().toISOString(), pour: d.pour, activite: d.activite, taches: d.taches, description: d.description,
       minutes_par_tache: d.minutes, fois_par_semaine: d.fois, heures_par_an: heures(), outils: d.outils, outils_autre: d.outils_autre,
       prenom: d.prenom, nom: d.nom, email: d.email, entreprise: d.entreprise, telephone: d.telephone, consentement: d.consentement
     };
-    if (!C.webhook) { console.info('[DAEDALUS] Aucun webhook configuré. Demande non envoyée :', charge); return Promise.resolve(); }
+    if (!C.webhook) { console.info('[DAEDALUS] Aucun branchement configuré. Demande non envoyée :', charge); return Promise.resolve(); }
     return fetch(C.webhook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(charge) })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); });
   }
