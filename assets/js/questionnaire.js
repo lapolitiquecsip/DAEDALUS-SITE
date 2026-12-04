@@ -331,7 +331,7 @@
     }
     erreur.textContent = '';
     var fin = e.id === 'fin', total = v.length - 1;
-    document.getElementById('q-etape').textContent = fin ? 'Terminé' : e.id === 'diagnostic' ? 'Votre résultat' : e.id === 'contact' ? 'Dernière étape' : 'Question ' + (n + 1) + ' sur ' + (total - 2);
+    document.getElementById('q-etape').textContent = fin ? 'Terminé' : e.id === 'diagnostic' ? 'Votre résultat' : e.id === 'contact' ? 'Dernière étape' : 'Question ' + (n + 1) + (d.pour ? ' sur ' + (total - 2) : '');
     document.getElementById('q-barre').style.width = Math.min(100, (n + 1) / total * 100) + '%';
     btnRetour.style.visibility = n === 0 || fin ? 'hidden' : 'visible';
     nav.style.display = fin ? 'none' : 'flex';
