@@ -336,3 +336,28 @@ input[type=radio] ~ .option__case { border-radius: 50%; }
 .diag .champ textarea { min-height: 96px; }
 .consent:focus-within { outline: none; }
 .consent:has(input:focus-visible) { outline: 2px solid var(--rose-icone); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- Animation d'arrivée de l'accueil ---------- */
+.intro .hero .h1 .grad-blanc { animation: titre-monte .9s .15s cubic-bezier(.2,.7,.2,1) both; }
+.intro .hero .h1 .grad-rose {
+  background-image: linear-gradient(90deg, #FF7DBB 0%, #FFD3E5 40%, #fff 50%, #FFD3E5 60%, #FF7DBB 100%);
+  background-size: 250% 100%; background-position: 100% 0;
+  animation: titre-monte .9s .4s cubic-bezier(.2,.7,.2,1) both, titre-reflet 1.8s 1.1s ease-in-out forwards;
+}
+.intro .hero .chapeau { animation: monte .8s .75s ease-out both; }
+.intro .hero .boutons { animation: monte .8s .9s ease-out both; }
+.intro .hero .tableau { animation: monte 1s 1.05s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes titre-monte { from { opacity: 0; transform: translateY(.35em); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(-20% 0 -20% 0); } }
+@keyframes titre-reflet { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes monte { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* Le fil « Cette semaine, sans vous » se remplit tâche par tâche */
+.activite li { transition: opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1), background-color .4s; }
+.activite li.attente { opacity: 0; transform: translateY(10px); }
+.etat { transition: background-color .35s, border-color .35s, color .35s, box-shadow .35s; }
+.etat--encours { display: inline-flex; align-items: center; gap: 6px; color: var(--texte-2); }
+.etat--encours::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid rgba(255,143,196,.3); border-top-color: var(--rose-icone); animation: tourne .7s linear infinite; }
+.etat--fait { border-color: var(--rose-icone); color: #fff; box-shadow: 0 0 16px rgba(255,92,168,.45); }
+.etat--appel { animation: appel 1.4s ease-in-out 3; }
+@keyframes tourne { to { transform: rotate(360deg); } }
+@keyframes appel { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,179,209,.6); } 50% { box-shadow: 0 0 0 8px rgba(255,179,209,0); } }

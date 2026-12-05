@@ -70,4 +70,48 @@
     });
     rendre();
   }
+
+  /* Animation d'arrivée : les tâches s'automatisent une par une, puis le compteur d'heures monte */
+  var intro = document.documentElement.classList.contains('intro');
+  var fil = document.querySelectorAll('.hero .activite li');
+  if (intro && fil.length && 'IntersectionObserver' in window) {
+    fil.forEach(function (li) { li.classList.add('attente'); });
+    var hz = document.querySelector('[data-calculateur] [data-val="heures"]'), jz = document.querySelector('[data-calculateur] [data-val="jours"]');
+    var vraiesValeurs = hz && jz ? [hz.textContent, jz.textContent] : null;
+    if (vraiesValeurs) { hz.textContent = '0'; jz.textContent = '0'; }
+    var lance = false;
+    var demarrer = function () {
+      if (lance) return; lance = true;
+      fil.forEach(function (li, i) {
+        var etat = li.querySelector('.etat'), texte = etat ? etat.textContent : '', perso = li.classList.contains('focus');
+        setTimeout(function () {
+          li.classList.remove('attente');
+          if (!etat) return;
+          if (perso) { etat.classList.add('etat--appel'); return; }
+          etat.classList.add('etat--encours'); etat.textContent = 'En cours';
+          setTimeout(function () {
+            etat.classList.remove('etat--encours'); etat.textContent = texte; etat.classList.add('etat--fait');
+            setTimeout(function () { etat.classList.remove('etat--fait'); }, 900);
+          }, 650);
+        }, i * 650);
+      });
+      var h = document.querySelector('[data-calculateur] [data-val="heures"]'), j = document.querySelector('[data-calculateur] [data-val="jours"]');
+      if (h && j) {
+        var cibleH = parseInt(vraiesValeurs[0], 10) || 0, cibleJ = parseInt(vraiesValeurs[1], 10) || 0, t0 = null;
+        var pas = function (t) {
+          if (!t0) t0 = t;
+          var p = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - p, 3);
+          if (h.getAttribute('data-touche')) return;
+          h.textContent = Math.round(cibleH * e); j.textContent = Math.round(cibleJ * e);
+          if (p < 1) requestAnimationFrame(pas);
+        };
+        setTimeout(function () { requestAnimationFrame(pas); }, fil.length * 650);
+        document.querySelectorAll('[data-calculateur] button').forEach(function (b) { b.addEventListener('click', function () { h.setAttribute('data-touche', '1'); }); });
+      }
+    };
+    var obs = new IntersectionObserver(function (entrees) {
+      if (entrees.some(function (e) { return e.isIntersecting; })) { setTimeout(demarrer, Math.max(0, 1500 - performance.now())); obs.disconnect(); }
+    }, { threshold: 0.35 });
+    obs.observe(document.querySelector('.hero .tableau'));
+  }
 })();
