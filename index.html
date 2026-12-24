@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DAEDALUS, bureau d’automatisation</title>
-<meta name="description" content="Relances de devis, factures, demandes clients : DAEDALUS automatise vos tâches répétitives avec les outils que vous utilisez déjà.">
+<title>DAEDALUS, plus aucune demande client perdue</title>
+<meta name="description" content="Chaque demande client reçoit une réponse, arrive triée, et vos devis sont relancés. DAEDALUS met l’automatisation en place en 2 semaines, dès 900 €, avec vos outils.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Plus aucune demande client perdue">
+<meta property="og:description" content="Réponse, tri, relance des devis : DAEDALUS automatise le suivi de vos demandes avec les outils que vous utilisez déjà.">
+<meta property="og:image" content="https://daedalus-site-eta.vercel.app/assets/img/partage.png">
+<meta property="og:url" content="https://daedalus-site-eta.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#060407">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -46,6 +53,9 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
       <a href="/" class="logo" aria-label="DAEDALUS, accueil">
         <svg class="ico" style="stroke-width:2"><use href="#i-logo"/></svg><span>DAEDALUS</span>
       </a>
+      <nav class="entete__nav" aria-label="Sections">
+        <a href="#offre">L’offre</a><a href="#methode">Comment ça marche</a><a href="#prix">Les prix</a><a href="#questions">Vos questions</a>
+      </nav>
       <div class="entete__actions">
         <a class="btn-icone" data-whatsapp href="#" aria-label="Écrivez-nous sur WhatsApp"><svg class="ico" style="stroke:currentColor"><use href="#i-wa"/></svg></a>
         <a class="btn btn--rose btn--petit entete__cta" href="besoin.html">Décrire mon besoin</a>
@@ -59,8 +69,10 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
         <button class="btn-icone" type="button" aria-label="Fermer le menu" data-menu-fermer><svg class="ico" style="stroke:currentColor;stroke-width:1.8"><use href="#i-close"/></svg></button>
       </div>
       <nav aria-label="Navigation principale">
-        <a href="#cas" data-menu-lien>Ce que nous automatisons</a>
+        <a href="#offre" data-menu-lien>L’offre</a>
         <a href="#methode" data-menu-lien>Comment ça marche</a>
+        <a href="#prix" data-menu-lien>Les prix</a>
+        <a href="#questions" data-menu-lien>Vos questions</a>
         <a href="#bureau" data-menu-lien>Qui sommes-nous</a>
       </nav>
       <div class="menu__bas">
@@ -71,27 +83,27 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
 
     <main>
       <section class="conteneur hero">
-        <h1 class="h1"><span class="grad-blanc">Vous refaites la tâche,</span><span class="grad-rose">on l’automatise.</span></h1>
-        <p class="chapeau">Relances de devis, factures, demandes clients&#8239;: nous automatisons vos tâches répétitives avec les outils que vous utilisez déjà.</p>
+        <h1 class="h1"><span class="grad-blanc">Plus aucune demande</span><span class="grad-rose">client perdue.</span></h1>
+        <p class="chapeau">Chaque demande reçoit une réponse, arrive triée, et le devis est relancé. Nous mettons tout en place avec vos outils, puis nous veillons à ce que ça tourne.</p>
         <div class="boutons">
           <a class="btn btn--rose" href="besoin.html">Décrire mon besoin</a>
-          <a class="btn btn--verre" href="#calcul"><svg class="ico"><use href="#i-clock"/></svg>Calculer mon temps perdu</a>
+          <a class="btn btn--verre" href="#calcul"><svg class="ico"><use href="#i-clock"/></svg>Calculer mon temps passé</a>
         </div>
 
         <div class="tableau" id="calcul">
           <div class="tableau__bloc tableau__bloc--activite">
             <p class="tableau__titre"><span class="point" aria-hidden="true"></span>Cette semaine, sans vous<span class="exemple">Exemple type</span></p>
             <ul class="activite">
-              <li><span class="pastille-ico"><svg class="ico"><use href="#i-send"/></svg></span><span class="activite__texte"><strong>Relance envoyée</strong><span>Devis de rénovation, sans réponse depuis 3 jours</span></span><span class="etat">Automatique</span></li>
-              <li><span class="pastille-ico"><svg class="ico"><use href="#i-receipt"/></svg></span><span class="activite__texte"><strong>Facture rapprochée</strong><span>Commande et paiement retrouvés, document classé</span></span><span class="etat">Conforme</span></li>
-              <li><span class="pastille-ico"><svg class="ico"><use href="#i-inbox"/></svg></span><span class="activite__texte"><strong>Demande triée</strong><span>Formulaire du site, transmis à la bonne personne</span></span><span class="etat">Triée</span></li>
-              <li class="focus"><span class="pastille-ico"><svg class="ico"><use href="#i-user-check"/></svg></span><span class="activite__texte"><strong>Écart à valider</strong><span>Montant différent du bon de commande</span></span><span class="etat etat--rose">Pour vous</span></li>
+              <li><span class="pastille-ico"><svg class="ico"><use href="#i-inbox"/></svg></span><span class="activite__texte"><strong>Réponse envoyée</strong><span>Demande reçue un dimanche à 21&#8239;h&#8239;14</span></span><span class="etat">Automatique</span></li>
+              <li><span class="pastille-ico"><svg class="ico"><use href="#i-sheet"/></svg></span><span class="activite__texte"><strong>Demande classée</strong><span>Coordonnées, besoin et photos dans la fiche du client</span></span><span class="etat">Classée</span></li>
+              <li><span class="pastille-ico"><svg class="ico"><use href="#i-send"/></svg></span><span class="activite__texte"><strong>Devis relancé</strong><span>Rénovation, sans réponse depuis 3 jours</span></span><span class="etat">Automatique</span></li>
+              <li class="focus"><span class="pastille-ico"><svg class="ico"><use href="#i-user-check"/></svg></span><span class="activite__texte"><strong>Prix à valider</strong><span>Le devis est prêt, vous décidez du montant</span></span><span class="etat etat--rose">Pour vous</span></li>
             </ul>
           </div>
           <div class="tableau__bloc tableau__bloc--calcul" data-calculateur>
-            <p class="tableau__titre">Temps rendu</p>
+            <p class="tableau__titre">Le temps que vous y passez</p>
             <div class="compteur">
-              <span class="compteur__label" id="lbl-min">Minutes par tâche</span>
+              <span class="compteur__label" id="lbl-min">Minutes par demande</span>
               <span class="compteur__ctrl" role="group" aria-labelledby="lbl-min">
                 <button type="button" data-moins="minutes" aria-label="Moins de minutes">−</button>
                 <span class="compteur__val" data-val="minutes">15</span>
@@ -99,11 +111,11 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
               </span>
             </div>
             <div class="compteur">
-              <span class="compteur__label" id="lbl-fois">Fois par semaine</span>
+              <span class="compteur__label" id="lbl-fois">Demandes par semaine</span>
               <span class="compteur__ctrl" role="group" aria-labelledby="lbl-fois">
-                <button type="button" data-moins="fois" aria-label="Moins de fois">−</button>
+                <button type="button" data-moins="fois" aria-label="Moins de demandes">−</button>
                 <span class="compteur__val" data-val="fois">12</span>
-                <button type="button" data-plus="fois" aria-label="Plus de fois">+</button>
+                <button type="button" data-plus="fois" aria-label="Plus de demandes">+</button>
               </span>
             </div>
             <p class="resultat grad-rose" aria-live="polite"><span data-val="heures">135</span>&#8239;h</p>
@@ -124,55 +136,82 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
         </ul>
       </section>
 
-      <section class="conteneur section" id="cas">
+      <section class="conteneur section" id="offre">
         <div class="section__tete">
-          <h2 class="h2 grad-blanc">Ce que nous automatisons</h2>
-          <p>Des exemples types. Vous gardez toujours la main sur ce qui compte.</p>
+          <h2 class="h2 grad-blanc">Une demande arrive, tout s’enchaîne</h2>
+          <p>Pour les artisans, les garages, les agences et tous ceux qui vendent sur devis.</p>
         </div>
         <div class="rangee">
           <article class="carte carte--cas">
-            <span class="tuile"><svg class="ico"><use href="#i-send"/></svg></span>
-            <div><p class="categorie">Commercial</p><h3 class="h3">Relancer un devis</h3><p>Sans réponse au bout de trois jours, la relance part seule, signée de votre nom.</p></div>
-            <div class="mini">
-              <span class="secondaire">Objet</span>
-              <strong>Suite à notre devis</strong>
-              <span class="mini__barre" style="width:92%"></span><span class="mini__barre" style="width:74%"></span>
-              <span class="badge">Envoyé au 3<sup>e</sup> jour</span>
-            </div>
-            <p class="garde"><svg class="ico"><use href="#i-check"/></svg>Vous gardez la main sur les clients sensibles.</p>
-          </article>
-          <article class="carte carte--cas">
-            <span class="tuile"><svg class="ico"><use href="#i-receipt"/></svg></span>
-            <div><p class="categorie">Gestion</p><h3 class="h3">Rapprocher une facture</h3><p>Chaque facture est comparée à la commande et au paiement. Vous ne voyez que les écarts.</p></div>
-            <div class="mini">
-              <span class="mini__ligne"><svg class="ico"><use href="#i-check"/></svg>Facture reçue</span>
-              <span class="mini__ligne"><svg class="ico"><use href="#i-check"/></svg>Bon de commande retrouvé</span>
-              <span class="mini__ligne"><svg class="ico"><use href="#i-check"/></svg>Paiement identifié</span>
-            </div>
-            <p class="garde"><svg class="ico"><use href="#i-check"/></svg>Vous validez chaque écart.</p>
-          </article>
-          <article class="carte carte--cas">
             <span class="tuile"><svg class="ico"><use href="#i-inbox"/></svg></span>
-            <div><p class="categorie">Service client</p><h3 class="h3">Orienter une demande</h3><p>Les messages du site et des e-mails arrivent triés chez la bonne personne.</p></div>
+            <div><h3 class="h3">Le client a sa réponse</h3><p>Site, e-mail ou message&#8239;: il sait tout de suite que sa demande est bien arrivée, et on lui demande ce qui manque.</p></div>
             <div class="mini">
-              <span class="mini__route"><span>Demande de devis</span><span>Commercial</span></span>
-              <span class="mini__route"><span>Retour produit</span><span>Après-vente</span></span>
+              <span class="secondaire">Réponse à votre nom</span>
+              <strong>Bien reçu, merci&#8239;! Pouvez-vous m’envoyer une photo&#8239;?</strong>
+              <span class="badge">Même le soir et le week-end</span>
+            </div>
+            <p class="garde"><svg class="ico"><use href="#i-check"/></svg>Vous validez les textes avant le lancement.</p>
+          </article>
+          <article class="carte carte--cas">
+            <span class="tuile"><svg class="ico"><use href="#i-sheet"/></svg></span>
+            <div><h3 class="h3">Vous avez une liste claire</h3><p>Toutes les demandes au même endroit, triées par type et par urgence. Fini les messages oubliés.</p></div>
+            <div class="mini">
+              <span class="mini__route"><span>Fuite sous évier</span><span>Urgent</span></span>
+              <span class="mini__route"><span>Salle de bains à refaire</span><span>Devis</span></span>
               <span class="mini__route"><span>Question sur une facture</span><span>Gestion</span></span>
             </div>
-            <p class="garde"><svg class="ico"><use href="#i-check"/></svg>La réponse reste écrite par vous.</p>
+            <p class="garde"><svg class="ico"><use href="#i-check"/></svg>Vous gardez vos outils actuels.</p>
+          </article>
+          <article class="carte carte--cas">
+            <span class="tuile"><svg class="ico"><use href="#i-send"/></svg></span>
+            <div><h3 class="h3">Le devis est relancé</h3><p>Sans réponse au bout de quelques jours, la relance part seule, au rythme que vous choisissez.</p></div>
+            <div class="mini">
+              <span class="mini__ligne"><svg class="ico"><use href="#i-check"/></svg>Devis envoyé lundi</span>
+              <span class="mini__ligne"><svg class="ico"><use href="#i-check"/></svg>Relance envoyée jeudi</span>
+              <span class="mini__ligne"><svg class="ico"><use href="#i-check"/></svg>Arrêt dès que le client répond</span>
+            </div>
+            <p class="garde"><svg class="ico"><use href="#i-check"/></svg>Prix et cas sensibles restent à vous.</p>
           </article>
         </div>
+        <p class="note-section">Exemples de fonctionnement. Nous réglons chaque étape sur votre façon de travailler.</p>
       </section>
 
       <section class="conteneur section" id="methode">
-        <div class="section__tete"><h2 class="h2 grad-blanc">Comment ça marche</h2></div>
+        <div class="section__tete"><h2 class="h2 grad-blanc">En place en deux semaines</h2></div>
         <ol class="rangee etapes">
-          <li class="carte"><div class="etape__haut"><span class="numero">1</span><svg class="ico"><use href="#i-phone"/></svg></div><h3>L’appel</h3><p>30 min, gratuit. Vous nous montrez la tâche telle qu’elle se fait.</p></li>
-          <li class="carte"><div class="etape__haut"><span class="numero">2</span><svg class="ico"><use href="#i-file-text"/></svg></div><h3>La proposition</h3><p>Un prix, un délai et la façon de mesurer le résultat.</p></li>
-          <li class="carte"><div class="etape__haut"><span class="numero">3</span><svg class="ico"><use href="#i-plug"/></svg></div><h3>La mise en place</h3><p>Testée sur un vrai dossier, puis branchée sur vos outils.</p></li>
-          <li class="carte"><div class="etape__haut"><span class="numero">4</span><svg class="ico"><use href="#i-chart"/></svg></div><h3>Le suivi</h3><p>Nous mesurons le temps gagné et ajustons si besoin.</p></li>
+          <li class="carte"><div class="etape__haut"><span class="numero">1</span><svg class="ico"><use href="#i-phone"/></svg></div><h3>L’appel</h3><p>30 min, gratuit. Vous nous montrez comment une demande est traitée aujourd’hui.</p></li>
+          <li class="carte"><div class="etape__haut"><span class="numero">2</span><svg class="ico"><use href="#i-file-text"/></svg></div><h3>La proposition</h3><p>Un prix, un délai et la façon de mesurer le résultat, par écrit.</p></li>
+          <li class="carte"><div class="etape__haut"><span class="numero">3</span><svg class="ico"><use href="#i-plug"/></svg></div><h3>La mise en place</h3><p>Testée avec vous sur de vraies demandes, puis branchée sur vos outils.</p></li>
+          <li class="carte"><div class="etape__haut"><span class="numero">4</span><svg class="ico"><use href="#i-chart"/></svg></div><h3>Le suivi</h3><p>Nous surveillons, corrigeons et vous montrons le temps gagné.</p></li>
         </ol>
-        <p class="tarif">Tarif à partir de <span class="vide" data-fill="tarif"></span> par automatisation.</p>
+      </section>
+
+      <section class="conteneur section" id="prix">
+        <div class="section__tete">
+          <h2 class="h2 grad-blanc">Des prix annoncés avant de commencer</h2>
+          <p>Le montant exact dépend de vos outils et de vos demandes. Il est fixé par écrit après l’appel.</p>
+        </div>
+        <div class="rangee prix">
+          <article class="carte prix__carte">
+            <h3 class="h3">L’appel</h3>
+            <p class="prix__montant">Gratuit</p>
+            <p class="prix__detail">30 minutes, en visio ou par téléphone</p>
+            <ul class="prix__liste"><li>Votre parcours client passé en revue</li><li>La première tâche à automatiser</li><li>Un avis honnête si ça n’en vaut pas la peine</li></ul>
+          </article>
+          <article class="carte prix__carte prix__carte--phare">
+            <h3 class="h3">La mise en place</h3>
+            <p class="prix__montant"><small>dès</small> <span data-fill="prix_mise_en_place">900 €</span></p>
+            <p class="prix__detail">une seule fois, entre 900 et 1&#8239;500&nbsp;€ en général</p>
+            <ul class="prix__liste"><li>Réponse, tri et relance des demandes</li><li>Branchement sur vos outils actuels</li><li>Tests avec vous et prise en main</li></ul>
+          </article>
+          <article class="carte prix__carte">
+            <h3 class="h3">Le suivi</h3>
+            <p class="prix__montant"><small>dès</small> <span data-fill="prix_suivi">99 €</span> <small>par mois</small></p>
+            <p class="prix__detail">entre 99 et 190&nbsp;€ par mois en général</p>
+            <ul class="prix__liste"><li>Surveillance et corrections</li><li>Petits ajouts et réglages</li><li>Un interlocuteur que vous connaissez</li></ul>
+          </article>
+        </div>
+        <p class="note-section">Besoin d’un site web, d’une application interne ou d’un agent de prospection&#8239;? Sur devis, dès 1&#8239;500&nbsp;€.<span data-si="mention_prix"> <span data-fill="mention_prix"></span></span></p>
       </section>
 
       <section class="conteneur section" id="bureau">
@@ -181,19 +220,30 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
           <p>Hippolyte et Gabriel. Du premier appel au suivi, vous parlez toujours à l’un de nous deux.</p>
         </div>
         <div class="associes">
-          <figure class="carte associe"><div class="photo" data-photo="hippolyte">Photo</div><figcaption><strong>Hippolyte</strong><span class="vide" data-fill="role_hippolyte"></span></figcaption></figure>
-          <figure class="carte associe"><div class="photo" data-photo="gabriel">Photo</div><figcaption><strong>Gabriel</strong><span class="vide" data-fill="role_gabriel"></span></figcaption></figure>
+          <figure class="carte associe"><div class="photo" data-photo="hippolyte" aria-hidden="true">H</div><figcaption><strong>Hippolyte</strong><span class="associe__role" data-si="role_hippolyte" data-fill="role_hippolyte"></span></figcaption></figure>
+          <figure class="carte associe"><div class="photo" data-photo="gabriel" aria-hidden="true">G</div><figcaption><strong>Gabriel</strong><span class="associe__role" data-si="role_gabriel" data-fill="role_gabriel"></span></figcaption></figure>
+        </div>
+      </section>
+
+      <section class="conteneur section" id="questions">
+        <div class="section__tete"><h2 class="h2 grad-blanc">Vos questions</h2></div>
+        <div class="faq">
+          <details class="carte"><summary>Est-ce que je dois changer d’outils&#8239;?</summary><p>Non. Nous partons de votre boîte mail, de votre agenda et de vos tableaux. Si un outil bloque vraiment, nous vous le disons pendant l’appel, avant tout engagement.</p></details>
+          <details class="carte"><summary>Et si l’automatisation se trompe&#8239;?</summary><p>Elle ne décide jamais d’un prix et n’envoie pas de devis sans votre accord. Les cas inhabituels vous sont transmis au lieu d’être traités tout seuls.</p></details>
+          <details class="carte"><summary>Mes clients vont-ils parler à un robot&#8239;?</summary><p>Ils reçoivent un premier message à votre nom, dont vous avez validé le texte. Ensuite, c’est vous qui échangez avec eux.</p></details>
+          <details class="carte"><summary>Combien de temps cela me demande-t-il&#8239;?</summary><p>L’appel de 30 minutes, puis quelques échanges pour valider les textes et tester. Le reste est notre travail.</p></details>
+          <details class="carte"><summary>Je suis seul, est-ce trop tôt&#8239;?</summary><p>Pas forcément. Si vous recevez peu de demandes, le gain sera faible et nous vous le dirons. Le calculateur en haut de page donne un premier ordre d’idée.</p></details>
         </div>
       </section>
 
       <section class="conteneur final">
-        <h2 class="h1"><span class="grad-blanc">Apportez-nous</span><span class="grad-rose">un vrai dossier.</span></h2>
-        <p class="secondaire">Montrez-nous comment une tâche passe d’une personne à l’autre. On choisit ensemble le premier cas à automatiser.</p>
+        <h2 class="h1"><span class="grad-blanc">Montrez-nous votre</span><span class="grad-rose">dernière demande.</span></h2>
+        <p class="secondaire">Quand est-elle arrivée, qui a répondu, et au bout de combien de temps&#8239;? On part de là.</p>
         <div class="boutons">
-          <a class="btn btn--rose" href="besoin.html">Réserver 30 min</a>
+          <a class="btn btn--rose" href="besoin.html">Demander mon appel gratuit</a>
           <a class="btn btn--verre" data-whatsapp href="#"><svg class="ico"><use href="#i-wa"/></svg>Nous écrire sur WhatsApp</a>
         </div>
-        <p class="petit secondaire" style="margin-top:16px">Gratuit, en visio ou par téléphone.</p>
+        <p class="petit secondaire final__note">30 minutes, en visio ou par téléphone, sans engagement.</p>
       </section>
     </main>
 
@@ -202,7 +252,8 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentEl
         <strong>DAEDALUS</strong>
         <a href="mentions-legales.html">Mentions légales</a>
         <a href="confidentialite.html">Confidentialité</a>
-        <span>SIRET <span class="vide" data-fill="siret"></span></span>
+        <a data-si="email" data-email href="#"></a>
+        <span data-si="siret">SIRET <span data-fill="siret"></span></span>
       </div>
     </footer>
   </div>

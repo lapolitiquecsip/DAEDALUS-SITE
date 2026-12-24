@@ -1,8 +1,8 @@
-/* Questionnaire DAEDALUS : un diagnostic en 2 minutes, adapté aux particuliers et aux entreprises.
+/* Questionnaire DAEDALUS : un diagnostic en 2 minutes pour les entreprises.
    Une question par écran, réponses en un clic, et un diagnostic personnalisé avant de demander les coordonnées. */
 (function () {
   var C = window.DAEDALUS || {};
-  var CLE = 'daedalus-besoin-v2';
+  var CLE = 'daedalus-besoin-v3';
   var form = document.getElementById('questionnaire');
   var zone = document.getElementById('q-contenu');
   var erreur = document.getElementById('q-erreur');
@@ -11,8 +11,8 @@
   var nav = document.getElementById('q-nav');
 
   var d = {
-    etape: 'pour', pour: '', secteur: '', secteur_autre: '', taille: '', domaines: [], situations: [], autre_besoin: '',
-    temps: '', outils: [], outils_autre: '', objectif: '', echeance: '', budget: '', niveau_ia: '', formule: '', precision: '',
+    etape: 'secteur', secteur: '', secteur_autre: '', taille: '', domaines: [], situations: [], autre_besoin: '',
+    temps: '', outils: [], outils_autre: '', objectif: '', echeance: '', budget: '', precision: '',
     prenom: '', nom: '', email: '', entreprise: '', telephone: '', contact: 'E-mail', consentement: false, envoye: false
   };
   try { Object.assign(d, JSON.parse(localStorage.getItem(CLE) || '{}')); } catch (e) {}
@@ -68,49 +68,16 @@
       ['ia_former', 'Je veux former mon équipe à ChatGPT ou Claude', 'Formation pratique sur vos vrais dossiers, avec des modèles prêts à l’emploi'],
       ['ia_assistant', 'Je veux un assistant qui connaît mon entreprise', 'Un assistant IA nourri de vos documents, qui répond à l’équipe ou aux clients']] }
   ];
-  var DOMAINES_PERSO = [
-    { id: 'mails', titre: 'E-mails', sous: 'Une boîte qui déborde', ico: 'i-mail', s: [
-      ['p_tri', 'Ma boîte mail déborde', 'Tri automatique : l’important en haut, la publicité rangée, les newsletters regroupées'],
-      ['p_rates', 'Je rate des e-mails importants', 'Une alerte ou un résumé chaque jour des e-mails qui comptent vraiment'],
-      ['p_reponses', 'Répondre me prend du temps', 'Brouillons de réponse préparés dans votre style, à relire puis envoyer']] },
-    { id: 'papiers', titre: 'Papiers et démarches', sous: 'Impôts, CAF, mutuelle, contrats', ico: 'i-file', s: [
-      ['p_classement', 'Mes papiers sont éparpillés', 'Classement automatique de vos documents (factures, fiches de paie, contrats) dans des dossiers clairs'],
-      ['p_echeances', 'J’oublie des échéances (impôts, contrats, garanties)', 'Un rappel automatique avant chaque date importante'],
-      ['p_demarches', 'Les démarches administratives me prennent la tête', 'Courriers et dossiers préparés avec l’IA à partir de vos informations']] },
-    { id: 'budget', titre: 'Budget et abonnements', sous: 'Dépenses, abonnements, remboursements', ico: 'i-receipt', s: [
-      ['p_depenses', 'Je ne sais pas où passe mon argent', 'Vos dépenses rangées par catégorie et un bilan clair chaque mois'],
-      ['p_abonnements', 'Je paie des abonnements que j’oublie', 'La liste de vos abonnements et un rappel avant chaque renouvellement'],
-      ['p_rembours', 'Je suis mal mes remboursements (santé, frais)', 'Le suivi des remboursements attendus, avec un rappel si ça tarde']] },
-    { id: 'agenda', titre: 'Agenda et organisation', sous: 'Rendez-vous, famille, listes', ico: 'i-calendar', s: [
-      ['p_rappels', 'J’oublie des rendez-vous ou des choses à faire', 'Des rappels sur votre téléphone, au bon moment'],
-      ['p_famille', 'Coordonner l’agenda de la famille est compliqué', 'Un agenda familial partagé qui se met à jour tout seul'],
-      ['p_listes', 'Je refais toujours les mêmes listes (courses, repas, tâches)', 'Listes et menus préparés automatiquement chaque semaine']] },
-    { id: 'projets', titre: 'Recherches et projets', sous: 'Logement, emploi, voyage, achats', ico: 'i-send', s: [
-      ['p_annonces', 'Je surveille des annonces (logement, emploi, voiture)', 'Une alerte dès qu’une annonce correspond à vos critères, avec un résumé'],
-      ['p_candidatures', 'Je postule souvent (CV, lettres de motivation)', 'CV et lettres adaptés à chaque offre en quelques minutes'],
-      ['p_voyage', 'Organiser un voyage ou un projet me prend des heures', 'Un plan détaillé préparé par l’IA, que vous ajustez']] },
-    { id: 'ia_perso', titre: 'Apprendre à utiliser l’IA', sous: 'ChatGPT, Claude, assistants', ico: 'i-spark', s: [
-      ['p_ia_debut', 'Je ne sais pas comment me servir de ChatGPT ou Claude', 'Une prise en main simple, sur vos propres besoins'],
-      ['p_ia_mieux', 'Je l’utilise, mais les résultats sont moyens', 'Les bonnes façons de lui demander les choses, avec des modèles prêts à copier'],
-      ['p_ia_assistant', 'Je veux un assistant personnel qui me fait gagner du temps', 'Un assistant configuré pour vous et branché sur vos outils']] }
-  ];
   var TEMPS_PRO = [['moins2', 'Moins de 2 h', 1], ['2a5', '2 à 5 h', 3.5], ['5a10', '5 à 10 h', 7.5], ['10a20', '10 à 20 h', 15], ['plus20', 'Plus de 20 h', 25], ['nsp', 'Je ne sais pas', 0]];
-  var TEMPS_PERSO = [['moins1', 'Moins d’1 h', 0.5], ['1a3', '1 à 3 h', 2], ['3a5', '3 à 5 h', 4], ['plus5', 'Plus de 5 h', 6], ['nsp', 'Je ne sais pas', 0]];
   var OUTILS_PRO = ['Gmail ou Google Workspace', 'Outlook ou Microsoft 365', 'Excel', 'Google Sheets', 'WhatsApp Business', 'Instagram ou Facebook',
     'Logiciel de facturation', 'Logiciel de caisse', 'CRM (HubSpot, Pipedrive…)', 'Agenda en ligne (Doctolib, Planity…)', 'Boutique en ligne (Shopify…)', 'Notion', 'Slack ou Teams'];
-  var OUTILS_PERSO = ['Gmail', 'Outlook ou Hotmail', 'iPhone et iCloud', 'Android', 'Google Agenda', 'WhatsApp', 'Excel ou Google Sheets', 'Notion', 'ChatGPT ou Claude'];
   var OBJECTIFS = [['Gagner du temps', 'Arrêter les tâches répétitives'], ['Répondre plus vite aux clients', 'Ne plus faire attendre personne'],
     ['Ne plus rater de clients', 'Chaque demande est traitée'], ['Faire moins d’erreurs', 'Fini les oublis et les fautes de saisie'],
     ['Grandir sans recruter', 'Absorber plus de travail'], ['Mieux suivre mon activité', 'Avoir mes chiffres sans effort']];
   var ECHEANCES = ['Dès que possible', 'Dans le mois', 'D’ici 3 mois', 'Je me renseigne'];
-  var BUDGETS = ['Moins de 500 €', '500 à 1 500 €', '1 500 à 5 000 €', 'Plus de 5 000 €', 'Je ne sais pas encore'];
-  var NIVEAUX_IA = [['Jamais essayé', 'Je pars de zéro'], ['J’ai déjà essayé', 'ChatGPT ou autre, de temps en temps'], ['Je m’en sers souvent', 'Je veux aller plus loin']];
-  var FORMULES = [['Qu’on le mette en place pour moi', 'Clé en main, je n’ai rien à faire'], ['Qu’on m’apprenne à le faire', 'Je veux être autonome'], ['Je ne sais pas encore', 'On en parle ensemble']];
+  var BUDGETS = ['Moins de 900 €', '900 à 1 500 €', '1 500 à 5 000 €', 'Plus de 5 000 €', 'Je ne sais pas encore'];
 
   /* ------------------------------------------------------------------ Outils */
-  function pro() { return d.pour === 'entreprise'; }
-  function domaines() { return pro() ? DOMAINES_PRO : DOMAINES_PERSO; }
-  function tempsListe() { return pro() ? TEMPS_PRO : TEMPS_PERSO; }
   function sauver() { try { localStorage.setItem(CLE, JSON.stringify(d)); } catch (e) {} }
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function ico(id) { return '<span class="tuile"><svg class="ico"><use href="#' + id + '"/></svg></span>'; }
@@ -124,12 +91,12 @@
   }
   function coches(name) { return [].map.call(form.querySelectorAll('input[name="' + name + '"]:checked'), function (i) { return i.value; }); }
   function choisi(name) { var r = form.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ''; }
-  function heuresSemaine() { var t = tempsListe().filter(function (x) { return x[0] === d.temps; })[0]; return t ? t[2] : 0; }
-  /* Part réaliste du temps que l'automatisation récupère : 60 %, sur 47 semaines travaillées */
-  function heuresGagnees() { return Math.round(heuresSemaine() * 0.6 * 47); }
+  function heuresSemaine() { var t = TEMPS_PRO.filter(function (x) { return x[0] === d.temps; })[0]; return t ? t[2] : 0; }
+  /* Part réaliste du temps que l'automatisation récupère : 60 %, sur 45 semaines travaillées */
+  function heuresGagnees() { return Math.round(heuresSemaine() * 0.6 * 45); }
   function besoins() {
     var l = [];
-    domaines().forEach(function (dom) {
+    DOMAINES_PRO.forEach(function (dom) {
       if (d.domaines.indexOf(dom.id) < 0) return;
       dom.s.forEach(function (s) { if (d.situations.indexOf(s[0]) > -1) l.push({ id: s[0], probleme: s[1], solution: s[2], domaine: dom.titre }); });
     });
@@ -143,25 +110,14 @@
   }
   function tempsDepuisCalcul() {
     if (!d.pourCalcul || d.temps) return;
-    var h = d.pourCalcul, l = tempsListe().filter(function (x) { return x[0] !== 'nsp'; });
+    var h = d.pourCalcul, l = TEMPS_PRO.filter(function (x) { return x[0] !== 'nsp'; });
     var proche = l.reduce(function (a, b) { return Math.abs(b[2] - h) < Math.abs(a[2] - h) ? b : a; });
     d.temps = proche[0];
   }
 
   /* ------------------------------------------------------------------ Étapes */
   var etapes = [
-    { id: 'pour', titre: 'C’est pour qui ?', aide: '2 minutes, sans engagement. À la fin, vous obtenez un diagnostic de ce qui peut être automatisé chez vous.', auto: true,
-      rendu: function () {
-        return '<div class="choix">' + option('radio', 'pour', 'entreprise', 'Mon entreprise', 'Commerce, TPE, PME, indépendant', 'i-building', d.pour === 'entreprise') +
-          option('radio', 'pour', 'particulier', 'Moi, à titre personnel', 'Vie quotidienne, papiers, organisation', 'i-user', d.pour === 'particulier') + '</div>';
-      },
-      lire: function () {
-        var v = choisi('pour');
-        if (v && v !== d.pour) { d.domaines = []; d.situations = []; d.temps = ''; d.outils = []; }
-        d.pour = v; return v ? '' : 'Choisissez une réponse.';
-      } },
-
-    { id: 'secteur', si: pro, titre: 'Votre secteur d’activité ?', aide: 'Pour vous proposer ce qui marche dans votre métier.', auto: true,
+    { id: 'secteur', titre: 'Votre secteur d’activité ?', aide: '2 minutes, sans engagement. À la fin, vous voyez ce qui peut être automatisé chez vous.', auto: true,
       rendu: function () {
         return '<div class="choix choix--serre">' + SECTEURS.map(function (s) { return option('radio', 'secteur', s[0], s[0], '', s[1], d.secteur === s[0]); }).join('') + '</div>' +
           '<div class="champ champ--autre" ' + (d.secteur === 'Autre' ? '' : 'hidden') + '><label for="secteur_autre">Lequel ?</label><input id="secteur_autre" name="secteur_autre" value="' + esc(d.secteur_autre) + '" placeholder="Ex : auto-école, cabinet d’architecte…"></div>';
@@ -174,27 +130,27 @@
       autoSi: function () { return choisi('secteur') !== 'Autre'; },
       lire: function () { d.secteur = choisi('secteur'); d.secteur_autre = form.secteur_autre.value.trim(); return d.secteur ? '' : 'Choisissez votre secteur.'; } },
 
-    { id: 'taille', si: pro, titre: 'Combien êtes-vous ?', aide: 'En comptant vous.', auto: true,
+    { id: 'taille', titre: 'Combien êtes-vous ?', aide: 'En comptant vous.', auto: true,
       rendu: function () { return '<div class="choix">' + TAILLES.map(function (t) { return option('radio', 'taille', t[0], t[0], t[1], '', d.taille === t[0]); }).join('') + '</div>'; },
       lire: function () { d.taille = choisi('taille'); return d.taille ? '' : 'Choisissez une réponse.'; } },
 
-    { id: 'domaines', titre: function () { return pro() ? 'Où perdez-vous le plus de temps ?' : 'Qu’est-ce qui vous prend la tête ?'; },
+    { id: 'domaines', titre: 'Où perdez-vous le plus de temps ?',
       aide: 'Plusieurs réponses possibles. Vous préciserez juste après.',
       rendu: function () {
-        return '<div class="choix">' + domaines().map(function (dom) { return option('checkbox', 'domaines', dom.id, dom.titre, dom.sous, dom.ico, d.domaines.indexOf(dom.id) > -1); }).join('') +
+        return '<div class="choix">' + DOMAINES_PRO.map(function (dom) { return option('checkbox', 'domaines', dom.id, dom.titre, dom.sous, dom.ico, d.domaines.indexOf(dom.id) > -1); }).join('') +
           option('checkbox', 'domaines', 'autre', 'Autre chose', 'Vous l’expliquerez en une phrase', 'i-dots', d.domaines.indexOf('autre') > -1) + '</div>';
       },
       lire: function () { d.domaines = coches('domaines'); return d.domaines.length ? '' : 'Choisissez au moins un sujet.'; } },
 
     { id: 'situations', titre: 'Qu’est-ce qui vous parle ?', aide: 'Cochez tout ce qui ressemble à votre quotidien. C’est ce qui nous permet de cibler vos besoins exacts.',
       rendu: function () {
-        var h = domaines().filter(function (dom) { return d.domaines.indexOf(dom.id) > -1; }).map(function (dom) {
+        var h = DOMAINES_PRO.filter(function (dom) { return d.domaines.indexOf(dom.id) > -1; }).map(function (dom) {
           return '<fieldset class="groupe"><legend>' + esc(dom.titre) + '</legend><div class="choix choix--liste">' +
             dom.s.map(function (s) { return option('checkbox', 'situations', s[0], s[1], '', '', d.situations.indexOf(s[0]) > -1); }).join('') + '</div></fieldset>';
         }).join('');
         var autre = d.domaines.indexOf('autre') > -1;
         return h + '<div class="champ"><label for="autre_besoin">' + (autre ? 'Expliquez-nous en une phrase' : 'Autre chose ? (facultatif)') + '</label>' +
-          '<input id="autre_besoin" name="autre_besoin" value="' + esc(d.autre_besoin) + '" placeholder="' + (pro() ? 'Ex : on recopie chaque commande dans trois fichiers différents' : 'Ex : je perds un temps fou à trier mes photos') + '"></div>';
+          '<input id="autre_besoin" name="autre_besoin" value="' + esc(d.autre_besoin) + '" placeholder="' + 'Ex : on recopie chaque commande dans trois fichiers différents' + '"></div>';
       },
       lire: function () {
         d.situations = coches('situations'); d.autre_besoin = form.autre_besoin.value.trim();
@@ -202,44 +158,36 @@
         return '';
       } },
 
-    { id: 'temps', titre: function () { return pro() ? 'Combien de temps ça vous prend ?' : 'Combien de temps y passez-vous ?'; },
-      aide: function () { return pro() ? 'Par semaine, pour toute l’équipe. Une estimation suffit.' : 'Par semaine, à peu près.'; }, auto: true,
+    { id: 'temps', titre: 'Combien de temps ça vous prend ?',
+      aide: 'Par semaine, pour toute l’équipe. Une estimation suffit.', auto: true,
       rendu: function () {
         tempsDepuisCalcul();
         return (d.pourCalcul ? '<p class="note">Pré-rempli avec votre calcul de la page d’accueil : environ ' + String(d.pourCalcul).replace('.', ',') + ' h par semaine.</p>' : '') +
-          '<div class="choix">' + tempsListe().map(function (t) { return option('radio', 'temps', t[0], t[1], '', '', d.temps === t[0]); }).join('') + '</div>';
+          '<div class="choix">' + TEMPS_PRO.map(function (t) { return option('radio', 'temps', t[0], t[1], '', '', d.temps === t[0]); }).join('') + '</div>';
       },
       lire: function () { d.temps = choisi('temps'); return d.temps ? '' : 'Choisissez une estimation, ou « Je ne sais pas ».'; } },
 
     { id: 'outils', titre: 'Avec quels outils ?', aide: 'Nous travaillons avec ce que vous avez déjà. Rien à cocher si vous ne savez pas.',
       rendu: function () {
-        return '<div class="puces">' + (pro() ? OUTILS_PRO : OUTILS_PERSO).map(function (o) { return puce('checkbox', 'outils', o, o, d.outils.indexOf(o) > -1); }).join('') + '</div>' +
-          '<div class="champ" style="margin-top:22px"><label for="outils_autre">Un autre outil ? (facultatif)</label><input id="outils_autre" name="outils_autre" value="' + esc(d.outils_autre) + '" placeholder="' + (pro() ? 'Ex : Pennylane, Qonto, logiciel métier…' : 'Ex : Apple Notes, Trello…') + '"></div>';
+        return '<div class="puces">' + OUTILS_PRO.map(function (o) { return puce('checkbox', 'outils', o, o, d.outils.indexOf(o) > -1); }).join('') + '</div>' +
+          '<div class="champ" style="margin-top:22px"><label for="outils_autre">Un autre outil ? (facultatif)</label><input id="outils_autre" name="outils_autre" value="' + esc(d.outils_autre) + '" placeholder="' + 'Ex : Pennylane, Qonto, logiciel métier…' + '"></div>';
       },
       lire: function () { d.outils = coches('outils'); d.outils_autre = form.outils_autre.value.trim(); return ''; } },
 
-    { id: 'objectif', si: pro, titre: 'Votre priorité ?', aide: 'Ce qui compterait le plus pour vous dans 3 mois.', auto: true,
+    { id: 'objectif', titre: 'Votre priorité ?', aide: 'Ce qui compterait le plus pour vous dans 3 mois.', auto: true,
       rendu: function () { return '<div class="choix">' + OBJECTIFS.map(function (o) { return option('radio', 'objectif', o[0], o[0], o[1], '', d.objectif === o[0]); }).join('') + '</div>'; },
       lire: function () { d.objectif = choisi('objectif'); return d.objectif ? '' : 'Choisissez votre priorité.'; } },
 
-    { id: 'timing', si: pro, titre: 'Pour quand ?', aide: 'Le budget est facultatif : il nous aide à vous proposer la bonne formule.',
+    { id: 'timing', titre: 'Pour quand ?', aide: 'Le budget est facultatif : il nous aide à vous proposer la bonne formule.',
       rendu: function () {
         return '<p class="sous-titre">Vous aimeriez démarrer</p><div class="puces">' + ECHEANCES.map(function (e) { return puce('radio', 'echeance', e, e, d.echeance === e); }).join('') + '</div>' +
           '<p class="sous-titre">Budget envisagé <span>(facultatif)</span></p><div class="puces">' + BUDGETS.map(function (b) { return puce('radio', 'budget', b, b, d.budget === b); }).join('') + '</div>';
       },
       lire: function () { d.echeance = choisi('echeance'); d.budget = choisi('budget'); return d.echeance ? '' : 'Dites-nous quand vous aimeriez démarrer.'; } },
 
-    { id: 'niveau', si: function () { return !pro(); }, titre: 'Vous et l’IA ?', aide: 'Il n’y a pas de mauvaise réponse : c’est pour adapter nos explications.', auto: true,
-      rendu: function () { return '<div class="choix">' + NIVEAUX_IA.map(function (n) { return option('radio', 'niveau_ia', n[0], n[0], n[1], '', d.niveau_ia === n[0]); }).join('') + '</div>'; },
-      lire: function () { d.niveau_ia = choisi('niveau_ia'); return d.niveau_ia ? '' : 'Choisissez une réponse.'; } },
-
-    { id: 'formule', si: function () { return !pro(); }, titre: 'Vous préférez…', aide: 'Vous pourrez changer d’avis pendant l’appel.', auto: true,
-      rendu: function () { return '<div class="choix">' + FORMULES.map(function (f) { return option('radio', 'formule', f[0], f[0], f[1], '', d.formule === f[0]); }).join('') + '</div>'; },
-      lire: function () { d.formule = choisi('formule'); return d.formule ? '' : 'Choisissez une réponse.'; } },
-
     { id: 'diagnostic', titre: 'Votre diagnostic', aide: function () {
         var n = besoins().length + (d.autre_besoin ? 1 : 0);
-        return n + ' automatisation' + (n > 1 ? 's' : '') + ' possible' + (n > 1 ? 's' : '') + (pro() && d.secteur ? ' pour votre activité, ' + (d.secteur === 'Autre' && d.secteur_autre ? d.secteur_autre : d.secteur) : ' pour vous') + ', d’après vos réponses.';
+        return n + ' automatisation' + (n > 1 ? 's' : '') + ' possible' + (n > 1 ? 's' : '') + ' pour votre activité, d’après vos réponses.';
       },
       rendu: function () { return diagnosticHtml(true); },
       lire: function () { d.precision = form.precision.value.trim(); return ''; } },
@@ -249,7 +197,7 @@
         return '<div class="champs-2"><div class="champ"><label for="prenom">Prénom</label><input id="prenom" name="prenom" autocomplete="given-name" required value="' + esc(d.prenom) + '"></div>' +
           '<div class="champ"><label for="nom">Nom <span class="facultatif">(facultatif)</span></label><input id="nom" name="nom" autocomplete="family-name" value="' + esc(d.nom) + '"></div></div>' +
           '<div class="champ"><label for="email">E-mail</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required value="' + esc(d.email) + '"></div>' +
-          (pro() ? '<div class="champ"><label for="entreprise">Nom de l’entreprise <span class="facultatif">(facultatif)</span></label><input id="entreprise" name="entreprise" autocomplete="organization" value="' + esc(d.entreprise) + '"></div>' : '') +
+          '<div class="champ"><label for="entreprise">Nom de l’entreprise <span class="facultatif">(facultatif)</span></label><input id="entreprise" name="entreprise" autocomplete="organization" value="' + esc(d.entreprise) + '"></div>' +
           '<p class="sous-titre">On vous contacte plutôt par</p><div class="puces">' + ['E-mail', 'Téléphone', 'WhatsApp'].map(function (c) { return puce('radio', 'contact', c, c, d.contact === c); }).join('') + '</div>' +
           '<div class="champ champ--tel" style="margin-top:18px"' + (d.contact === 'E-mail' ? ' hidden' : '') + '><label for="telephone">Votre numéro</label><input id="telephone" name="telephone" type="tel" autocomplete="tel" value="' + esc(d.telephone) + '"></div>' +
           '<label class="consent"><input type="checkbox" name="consentement"' + (d.consentement ? ' checked' : '') + '><span>J’accepte que DAEDALUS utilise ces informations pour me recontacter au sujet de ma demande. <a href="confidentialite.html" target="_blank">Politique de confidentialité</a></span></label>';
@@ -299,11 +247,9 @@
         '<strong>' + esc(x.solution) + '</strong><span>' + esc(x.domaine) + ' · parce que « ' + esc(x.probleme.charAt(0).toLowerCase() + x.probleme.slice(1)) + ' »</span></li>';
     });
     if (d.autre_besoin) cartes.push('<li class="diag__item' + (b.length ? '' : ' diag__item--premier') + '"><strong>Votre besoin particulier</strong><span>« ' + esc(d.autre_besoin) + ' » : nous l’étudions avec vous pendant l’appel.</span></li>');
-    var appel = pro()
-      ? ['Vous nous montrez comment la tâche se passe aujourd’hui', 'Nous chiffrons le temps et l’argent à récupérer', 'Vous repartez avec un prix, un délai et la première automatisation à lancer']
-      : [d.formule === 'Qu’on m’apprenne à le faire' ? 'Nous vous montrons comment le faire vous-même, pas à pas' : 'Nous regardons ensemble comment ça se passe aujourd’hui', 'Nous choisissons ce qui vous fera gagner le plus de temps', 'Vous repartez avec une solution concrète et son prix'];
+    var appel = ['Vous nous montrez comment la tâche se passe aujourd’hui', 'Nous chiffrons le temps et l’argent à récupérer', 'Vous repartez avec un prix, un délai et la première automatisation à lancer'];
     return '<div class="diag">' +
-      (h ? '<div class="diag__chiffre"><span class="resultat grad-rose">' + h + '&#8239;h</span><span>récupérables par an, environ, d’après le temps que vous y passez' + (pro() ? ' en équipe' : '') + '.</span></div>' : '') +
+      (h ? '<div class="diag__chiffre"><span class="resultat grad-rose">' + h + '&#8239;h</span><span>récupérables par an, environ, d’après le temps que vous y passez' + '' + '.</span></div>' : '') +
       (outils.length ? '<p class="diag__outils">Avec ' + esc(outils.slice(0, 4).join(', ')) + (outils.length > 4 ? '…' : '') + ', que vous gardez.</p>' : '') +
       '<ol class="diag__liste">' + cartes.join('') + '</ol>' +
       '<div class="diag__appel"><p class="sous-titre">Pendant l’appel de 30 minutes, gratuit</p><ul>' + appel.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul></div>' +
@@ -331,7 +277,7 @@
     }
     erreur.textContent = '';
     var fin = e.id === 'fin', total = v.length - 1;
-    document.getElementById('q-etape').textContent = fin ? 'Terminé' : e.id === 'diagnostic' ? 'Votre résultat' : e.id === 'contact' ? 'Dernière étape' : 'Question ' + (n + 1) + (d.pour ? ' sur ' + (total - 2) : '');
+    document.getElementById('q-etape').textContent = fin ? 'Terminé' : e.id === 'diagnostic' ? 'Votre résultat' : e.id === 'contact' ? 'Dernière étape' : 'Question ' + (n + 1) + ' sur ' + (total - 2);
     document.getElementById('q-barre').style.width = Math.min(100, (n + 1) / total * 100) + '%';
     btnRetour.style.visibility = n === 0 || fin ? 'hidden' : 'visible';
     nav.style.display = fin ? 'none' : 'flex';
@@ -344,14 +290,10 @@
   function synthese() {
     var b = besoins();
     var outils = d.outils.concat(d.outils_autre ? [d.outils_autre] : []);
-    var t = tempsListe().filter(function (x) { return x[0] === d.temps; })[0];
+    var t = TEMPS_PRO.filter(function (x) { return x[0] === d.temps; })[0];
     var l = ['Questionnaire du site, ' + new Date().toLocaleString('fr-FR')];
-    if (pro()) {
-      l.push('Entreprise · ' + (d.secteur === 'Autre' && d.secteur_autre ? d.secteur_autre : d.secteur) + ' · ' + d.taille);
-      l.push('Priorité : ' + d.objectif + ' · Démarrage : ' + d.echeance + (d.budget ? ' · Budget : ' + d.budget : ''));
-    } else {
-      l.push('Particulier · IA : ' + d.niveau_ia + ' · Souhaite : ' + d.formule);
-    }
+    l.push('Entreprise · ' + (d.secteur === 'Autre' && d.secteur_autre ? d.secteur_autre : d.secteur) + ' · ' + d.taille);
+    l.push('Priorité : ' + d.objectif + ' · Démarrage : ' + d.echeance + (d.budget ? ' · Budget : ' + d.budget : ''));
     l.push('Temps passé : ' + (t ? t[1] : '—') + ' par semaine' + (heuresGagnees() ? ' (≈ ' + heuresGagnees() + ' h récupérables par an)' : ''));
     l.push('Outils : ' + (outils.join(', ') || 'non précisé'));
     l.push('Contact préféré : ' + d.contact);
@@ -383,15 +325,15 @@
       var id = 'client-site-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
       var fiche = {
         id: id,
-        name: (pro() && d.entreprise ? d.entreprise + ' (' + nomComplet + ')' : nomComplet).slice(0, 120),
-        type: pro() ? 'Entreprise' : 'Particulier',
+        name: (d.entreprise ? d.entreprise + ' (' + nomComplet + ')' : nomComplet).slice(0, 120),
+        type: 'Entreprise',
         summary: resume.slice(0, 4000),
         aiSummary: synthese().slice(0, 4000),
         owner: 'Nous 2',
         status: 'Nouveau lead',
         email: d.email.slice(0, 200),
         phone: d.telephone.slice(0, 40),
-        company: (pro() ? (d.entreprise || d.secteur_autre || d.secteur) : '').slice(0, 160),
+        company: (d.entreprise || d.secteur_autre || d.secteur).slice(0, 160),
         budget: '',
         timeline: '',
         source: 'Site externe',

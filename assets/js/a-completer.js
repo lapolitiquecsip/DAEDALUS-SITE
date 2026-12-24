@@ -1,11 +1,13 @@
 /*
  * INFORMATIONS À COMPLÉTER
- * Tout ce qui est vide ici s'affiche sur le site comme un espace vide (soulignement pointillé).
+ * Tout ce qui est vide ici est masqué sur le site : rien ne s'affiche à moitié.
  * Remplissez les valeurs entre guillemets, enregistrez, c'est tout.
  */
 window.DAEDALUS = {
   // Textes affichés sur le site
-  tarif: "",              // ex. "490 €" (section « Comment ça marche »)
+  prix_mise_en_place: "900 €", // section « Les prix »
+  prix_suivi: "99 €",          // par mois
+  mention_prix: "",       // ex. "Prix hors taxes." ou "TVA non applicable, article 293 B du CGI."
   role_hippolyte: "",     // ex. "Cadrage et relation client"
   role_gabriel: "",       // ex. "Construction des automatisations"
   siret: "",              // pied de page et mentions légales
@@ -25,8 +27,8 @@ window.DAEDALUS = {
   forme_juridique: "",
   adresse: "",
   directeur_publication: "",
-  duree_conservation: "", // ex. "3 ans après le dernier contact"
-  hebergeur: "",          // ex. "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis"
+  duree_conservation: "3 ans après notre dernier échange",
+  hebergeur: "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis",
 
   /*
    * BRANCHEMENTS

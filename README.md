@@ -7,14 +7,14 @@ Site statique (HTML, CSS, JavaScript), sans étape de compilation. Il se met en 
 | Fichier | Rôle |
 | --- | --- |
 | `index.html` | Page d’accueil (direction « Faisceau ») avec le calculateur de temps |
-| `besoin.html` | Questionnaire en 8 étapes, envoi de la demande puis réservation du créneau |
+| `besoin.html` | Questionnaire pour les entreprises, diagnostic, envoi de la demande puis réservation du créneau |
 | `mentions-legales.html` | Mentions légales |
 | `confidentialite.html` | Politique de confidentialité |
 
 ## À compléter
 
-Tout se remplit dans **`assets/js/a-completer.js`** : tarif, rôles, SIRET, contacts, numéro WhatsApp, photos, mentions légales.
-Une valeur vide s’affiche sur le site comme un espace vide en pointillés.
+Tout se remplit dans **`assets/js/a-completer.js`** : prix, rôles, SIRET, contacts, numéro WhatsApp, photos, mentions légales.
+Une valeur vide est masquée sur le site, avec son libellé (sans numéro WhatsApp, pas de bouton WhatsApp).
 
 Les photos vont dans `assets/img/` (carrées, 600 × 600 px minimum), puis leur chemin dans `photo_hippolyte` et `photo_gabriel`.
 
@@ -23,7 +23,7 @@ Les photos vont dans `assets/img/` (carrées, 600 × 600 px minimum), puis leur 
 Dans le même fichier :
 
 - **`firebaseProjet` / `firebaseCle`** : déjà remplis. Chaque demande du questionnaire est créée comme fiche « Nouveau lead · Site externe » dans Clients & CRM de l’app interne (collection Firestore `clients`). Les règles Firestore (dépôt DAEDALUS-app-, fichier `firestore.rules`) n’autorisent le site qu’à créer une fiche, jamais à lire.
-- **`webhook`** (optionnel, si Firebase n’est pas utilisé) : l’adresse de votre application interne qui reçoit chaque demande, en `POST` JSON. Champs envoyés : `source`, `date`, `pour`, `activite`, `taches`, `description`, `minutes_par_tache`, `fois_par_semaine`, `heures_par_an`, `outils`, `outils_autre`, `prenom`, `nom`, `email`, `entreprise`, `telephone`, `consentement`. L’application doit accepter les requêtes venant du domaine du site (CORS). Sans webhook, rien n’est envoyé (la demande s’affiche dans la console du navigateur).
+- **`webhook`** (optionnel, si Firebase n’est pas utilisé) : l’adresse de votre application interne qui reçoit chaque demande, en `POST` JSON. Champs envoyés : `source`, `date`, `reponses` (toutes les réponses), `synthese` (résumé en texte). L’application doit accepter les requêtes venant du domaine du site (CORS). Sans webhook, rien n’est envoyé (la demande s’affiche dans la console du navigateur).
 - **`reservation`** : le lien de votre page de prise de rendez-vous synchronisée avec vos agendas (Cal.com, agenda de réservation Google Agenda, Calendly…). Elle s’affiche à la dernière étape, avec le nom et l’e-mail pré-remplis quand l’outil le permet. Sans lien, la dernière étape indique que vous recontactez la personne par e-mail.
 
 ## Voir le site en local

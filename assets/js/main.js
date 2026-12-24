@@ -6,10 +6,13 @@
     var v = C[el.getAttribute('data-fill')];
     if (v) el.textContent = v;
   });
+  // Une information vide est masquée, avec son libellé
+  document.querySelectorAll('[data-si]').forEach(function (el) { if (!C[el.getAttribute('data-si')]) el.hidden = true; });
+  document.querySelectorAll('[data-email]').forEach(function (el) { if (C.email) { el.href = 'mailto:' + C.email; el.textContent = C.email; } });
   document.querySelectorAll('[data-photo]').forEach(function (el) {
     var src = C['photo_' + el.getAttribute('data-photo')];
     if (src) {
-      el.textContent = '';
+      el.textContent = ''; el.removeAttribute('aria-hidden');
       var img = document.createElement('img');
       img.src = src;
       img.alt = 'Photo de ' + el.getAttribute('data-photo').replace(/^./, function (c) { return c.toUpperCase(); });
@@ -22,7 +25,7 @@
       el.target = '_blank';
       el.rel = 'noopener';
     } else {
-      el.href = 'besoin.html';
+      el.hidden = true; // pas de numéro : pas de bouton
     }
   });
 
