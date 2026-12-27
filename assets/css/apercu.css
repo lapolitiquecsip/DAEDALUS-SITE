@@ -1,5 +1,6 @@
 @font-face { font-family: Marcellus; src: url(../fonts/marcellus.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: Bricolage; font-weight: 600 800; src: url(../fonts/bricolage.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: BodoniM; font-weight: 400 900; src: url(../fonts/bodoni-moda.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: BarlowC; font-weight: 700; src: url(../fonts/barlow-condensed.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: FunnelD; font-weight: 300 800; src: url(../fonts/funnel-display-latin-wght-normal.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: Funnel; font-weight: 300 800; src: url(../fonts/funnel-sans-latin-wght-normal.woff2) format('woff2'); font-display: swap; }
@@ -26,37 +27,45 @@ nav strong { font: 700 22px/1.1 var(--t); } nav a { font-weight: 600; text-decor
 aside.daedalus .action { border-radius: 999px; }
 .gestes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; } .daedalus .action { background: #FFB3D1; color: #1B0A12; border-radius: 999px; }
 
-/* Séjour : la photo d'abord, le nom du lieu dedans */
-.sejour { --t: Marcellus, serif; } .sejour nav { position: absolute; left: 0; right: 0; z-index: 2; color: #fff; }
-.sejour .hero { position: relative; height: min(82vh, 760px); min-height: 520px; color: #fff; } .sejour .hero-photo { position: absolute; inset: 0; height: 100%; }
-.sejour .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.05) 35%, rgba(0,0,0,.72)); }
-.sejour .hero-texte { position: absolute; z-index: 1; left: var(--m); right: var(--m); bottom: 84px; } .sejour h1 { font-weight: 400; font-size: clamp(42px, 8vw, 112px); max-width: 12ch; } .sejour .hero-texte p { font-size: 20px; max-width: 44ch; margin-top: 16px; }
-.bande { position: relative; z-index: 2; margin: -48px var(--m) 0; background: var(--c1); color: #fff; display: grid; grid-template-columns: 1fr 1fr .7fr auto; gap: 1px; align-items: start; padding: 22px 26px; column-gap: 24px; }
-.bande label { font-size: 14px; } .bande input, .bande select { display: block; width: 100%; margin-top: 4px; font: 600 18px Funnel, sans-serif; color: #fff; background: transparent; border: 0; border-bottom: 1.5px solid rgba(255,255,255,.5); padding: 7px 0; color-scheme: dark; } .bande option { color: #111; }
-.sejour .offre { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 7vw, 110px); align-items: center; } .sejour .offre h2 { font-weight: 400; } .sejour .offre-liste { display: grid; gap: 36px; } .sejour .offre-photo { height: clamp(360px, 48vw, 640px); }
+/* Une voix par métier */
+.sejour { --t: Marcellus, serif; --g: 400; --l: -.01em; } .vitrine { --t: Bricolage, sans-serif; --g: 700; --l: -.035em; } .artisan { --t: BarlowC, sans-serif; --g: 700; --l: -.01em; } .agence { --t: FunnelD, sans-serif; --g: 600; --l: -.035em; }
+.m-bijoux, .m-beaute, .m-photo { --t: BodoniM, serif; --g: 500; --l: -.025em; }
+.cadre .avis { display: none; }
+nav { padding: 26px var(--m); } nav strong { font: var(--g) 27px/1.1 var(--t); letter-spacing: var(--l); } .artisan nav strong { font-size: 32px; } nav a { font-size: 17px; border: 1.5px solid currentColor; border-radius: 999px; padding: 10px 20px; }
+h1 { font-weight: var(--g); letter-spacing: var(--l); font-size: clamp(44px, 7vw, 108px); line-height: .98; } .artisan h1 { font-size: clamp(50px, 8.6vw, 134px); line-height: .88; } .sejour h1 { font-size: clamp(44px, 7.2vw, 112px); }
+.titre p { font-size: 20px; line-height: 1.5; max-width: 40ch; margin-top: 24px; }
+.hero { position: relative; } .geste { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; } .geste .choix { margin: 0; } .geste .action { border-radius: 999px; padding: 18px 28px; } .choix legend { font-size: 15px; margin-bottom: 12px; } .choix span { border-radius: 999px; padding: 11px 18px; }
+.dates label { font-size: 15px; flex: 1 1 130px; } .dates input, .dates select { display: block; width: 100%; margin-top: 4px; font: 600 19px Funnel, sans-serif; color: inherit; background: transparent; border: 0; border-bottom: 1.5px solid currentColor; border-radius: 0; padding: 8px 0; } .dates option { color: #111; }
 
-/* Vitrine : couleur pleine à gauche, l'objet à droite */
-.vitrine { --t: Bricolage, sans-serif; } .vitrine .hero { display: grid; grid-template-columns: 1.1fr 1fr; background: var(--c1); color: #fff; } .vitrine .hero-texte { padding: clamp(36px, 6vw, 90px) var(--m); } .vitrine .hero-photo { height: 100%; min-height: 420px; border-bottom-left-radius: 42vw 60%; }
-.vitrine h1 { font-size: clamp(40px, 5.6vw, 82px); font-weight: 800; letter-spacing: -.03em; max-width: 11ch; } .vitrine .hero-texte > p { font-size: 19px; margin: 20px 0 32px; max-width: 40ch; } .vitrine .choix span, .vitrine .action { border-radius: 999px; } .vitrine .choix input:checked + span { background: #fff; color: var(--c1); border-color: #fff; }
-.vitrine .offre { display: grid; gap: 48px; } .vitrine .offre-liste { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; } .vitrine .offre-photo { height: clamp(260px, 36vw, 520px); border-radius: 0 0 42vw 0 / 0 0 60% 0; }
+/* 0 · plein cadre : la photo occupe tout, le geste posé dessus */
+.s0 #page { position: relative; } .s0 nav { position: absolute; left: 0; right: 0; z-index: 2; color: #fff; }
+.s0 .hero { min-height: min(100vh, 900px); display: flex; flex-direction: column; justify-content: flex-end; gap: 44px; padding: 140px var(--m) 40px; color: #fff; isolation: isolate; }
+.s0 .p1 { position: absolute; inset: 0; height: 100%; z-index: -2; } .s0 .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; --n: color-mix(in srgb, var(--c1) 55%, #000); background: linear-gradient(180deg, color-mix(in srgb, var(--n) 60%, transparent), transparent 24%), linear-gradient(0deg, var(--n) 3%, color-mix(in srgb, var(--n) 72%, transparent) 24%, transparent 62%), linear-gradient(75deg, color-mix(in srgb, var(--n) 82%, transparent), transparent 58%); }
+.s0 h1 { max-width: 13ch; } .s0 .geste { border-top: 1px solid rgba(255,255,255,.4); padding-top: 26px; } .s0 .choix input:checked + span { background: #fff; color: var(--c1); border-color: #fff; } .s0 .dates input { color-scheme: dark; }
 
-/* Artisan : le numéro en très grand, comme sur la camionnette */
-.artisan { --t: BarlowC, sans-serif; } .artisan nav strong { font-size: 28px; } .artisan .hero { background: var(--c1); color: #fff; padding: clamp(36px, 5vw, 72px) var(--m); display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px 64px; align-items: center; }
-.artisan h1 { font-size: clamp(46px, 7vw, 100px); line-height: .92; } .artisan .hero-texte p { font-size: 19px; margin-top: 16px; max-width: 42ch; } .gros-tel { display: inline-block; margin-top: 26px; font: 700 clamp(44px, 6.6vw, 92px)/1 BarlowC, sans-serif; color: #fff; text-decoration: underline; text-decoration-color: var(--c3); text-decoration-thickness: 6px; text-underline-offset: 8px; white-space: nowrap; }
-.devis { background: #fff; color: #17191C; padding: 28px; } .devis .choix legend { font: 700 26px/1.1 BarlowC, sans-serif; } .ligne { display: block; font-weight: 600; margin-bottom: 18px; } .ligne input { display: block; width: 100%; font: 18px Funnel, sans-serif; padding: 12px; border: 1.5px solid #17191C; margin-top: 6px; }
-.artisan .large { height: clamp(220px, 34vw, 460px); } .artisan .offre { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; } .artisan .offre-liste > div { padding: 18px 0; border-top: 3px solid var(--c1); display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; align-items: baseline; } .artisan .offre h2 { font-size: 34px; margin: 0; } .artisan .offre-photo { height: 100%; min-height: 300px; }
+/* 1 · papier : fond clair, deux photos qui se chevauchent */
+.s1 { background: var(--c2); } .s1 .hero { display: grid; grid-template-columns: 1.12fr 1fr; column-gap: clamp(32px, 5vw, 80px); padding: 14px 0 90px var(--m); align-items: center; min-height: min(calc(100vh - 92px), 860px); } .s1 h1 { font-size: clamp(44px, 6vw, 92px); } .artisan.s1 h1 { font-size: clamp(50px, 7.6vw, 118px); }
+.s1 .p1 { height: 100%; min-height: 620px; border-radius: 28px 0 0 28px; }
+.s1 .geste { margin-top: 40px; } .s1 .geste .action, .s1 nav a { background: var(--c1); color: #fff; border-color: var(--c1); } .s1 .geste .retour { max-width: 36ch; } .s1 .offre { background: #fff; }
 
-/* Agence : une question posée sur la photo */
-.agence { --t: FunnelD, sans-serif; } .agence .hero { position: relative; padding: clamp(28px, 6vw, 90px) var(--m); min-height: 640px; display: flex; align-items: center; } .agence .hero-photo { position: absolute; inset: 0; height: 100%; }
-.agence .carte { position: relative; background: #fff; padding: clamp(24px, 3.4vw, 48px); width: min(600px, 100%); border-radius: 26px 26px 26px 0; } .agence h1 { font-size: clamp(34px, 4.2vw, 58px); font-weight: 700; letter-spacing: -.02em; } .agence .carte > p { margin: 14px 0 26px; } .agence .choix span { border-radius: 10px; border-color: color-mix(in srgb, var(--c1) 35%, #fff); } .agence .action { border-radius: 12px; }
-.agence .offre { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 90px); align-items: center; } .agence .offre-photo { order: -1; height: clamp(320px, 40vw, 560px); border-radius: 0 26px 26px 26px; } .agence .offre-liste { display: grid; gap: 34px; }
+/* 2 · affiche : le titre en très grand sur la couleur, la photo en dessous, le geste en carte */
+.s2 nav { margin-bottom: -1px; background: var(--c1); color: #fff; } .s2 .hero { background: linear-gradient(var(--c1) 72%, #fff 72%); color: #fff; padding: 22px var(--m) 0; }
+.s2 .titre { display: grid; grid-template-columns: 1.9fr 1fr; gap: 24px 60px; align-items: end; padding-bottom: 40px; } .s2 .titre p { margin: 0 0 10px; } .s2 h1 { font-size: clamp(42px, 5.8vw, 88px); } .artisan.s2 h1 { font-size: clamp(50px, 7.2vw, 112px); } .s2 .p1 { height: clamp(300px, 29vw, 460px); border-radius: 28px; object-position: 50% 60%; }
+.s2 .geste { position: absolute; right: calc(var(--m) + 28px); bottom: 28px; width: min(480px, calc(100% - 2 * var(--m) - 56px)); background: #fff; color: var(--c1); border-radius: 18px; padding: 26px; } .s2 .geste .choix { width: 100%; } .s2 .choix span { padding: 9px 15px; }
+
+@media (min-width: 821px) { .s2 .hero { display: flex; flex-direction: column; min-height: min(calc(100vh - 92px), 860px); padding-bottom: 36px; } .s2 .p1 { flex: 1 1 300px; height: 0; min-height: 300px; } .s2 .geste { bottom: 64px; } .cadre.s0 .geste { padding-right: 96px; } .cadre.s2 .geste { right: calc(var(--m) + 72px); } }
+
+/* La suite de la page */
+.offre { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(36px, 7vw, 110px); align-items: center; } .offre-liste { display: grid; } .offre-liste > div { padding: 26px 0; border-top: 1px solid color-mix(in srgb, var(--c1) 28%, transparent); } .offre-liste > div:last-child { border-bottom: 1px solid color-mix(in srgb, var(--c1) 28%, transparent); }
+.offre h2 { font-weight: var(--g); letter-spacing: var(--l); } .offre-photo { height: clamp(320px, 44vw, 620px); border-radius: 28px; } .s2 .offre-photo { order: -1; } .venir h2 { font-weight: var(--g); }
 
 /* Liste des métiers */
 .liste { background: #060407; color: #F7F1F4; } .liste header { padding: 40px var(--m) 32px; } .liste header a { font: 400 26px/1 'Bebas Neue', FunnelD, sans-serif; text-decoration: none; } .liste h1 { font: 700 clamp(38px, 6vw, 84px)/1 FunnelD, sans-serif; max-width: 14ch; margin: 44px 0 16px; }
 .liste main { padding: 0 var(--m) 80px; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 26px 18px; } .liste main a { text-decoration: none; font-weight: 600; } .liste main img { height: 190px; border-radius: 12px; margin-bottom: 10px; } .liste main a:hover span { color: #FFB3D1; }
 @media (max-width: 820px) {
-  .bande, .venir, .daedalus, .sejour .offre, .vitrine .hero, .vitrine .offre-liste, .artisan .hero, .artisan .offre, .agence .offre { grid-template-columns: 1fr; }
-  .bande { row-gap: 16px; } .bande .action, .devis .action { width: 100%; } .sejour .hero { min-height: 480px; height: 70vh; } .vitrine .hero-photo { height: 300px; min-height: 0; border-radius: 42vw 0 0 0 / 40% 0 0 0; }
-  .artisan .offre-liste > div { grid-template-columns: 1fr; gap: 4px; } .agence .hero { padding-top: 220px; min-height: 0; } .agence .hero-photo { height: 300px; bottom: auto; } nav strong { font-size: 19px; }
+  .venir, .daedalus, .offre, .s1 .hero, .s2 .titre { grid-template-columns: 1fr; } nav { padding: 18px var(--m); } nav strong, .artisan nav strong { font-size: 23px; } nav a { font-size: 15px; padding: 8px 14px; }
+  .titre p { font-size: 18px; margin-top: 16px; } .geste .action { width: 100%; } .geste > div { width: 100%; } .dates label { flex-basis: 40%; }
+  .s0 .hero { min-height: min(100svh, 860px); gap: 28px; padding-bottom: 28px; } .s1 .hero { padding: 0 0 40px; } .s1 .titre { padding: 0 var(--m); order: 2; } .s1 .p1 { min-height: 0; height: 272px; border-radius: 0; margin-bottom: 24px; } .s1 .geste { margin-top: 22px; gap: 16px; }
+  .s2 .hero { background: linear-gradient(var(--c1) 80%, #fff 80%); } .s2 .p1 { height: 270px; border-radius: 20px; } .s2 .geste { position: relative; right: auto; bottom: auto; width: auto; margin: -56px 14px 0; } .sejour.s2 .p1 { height: 220px; } .s2 .dates { gap: 16px; } .s2 .dates label { flex: 1 1 36%; } .s2 .titre { padding-bottom: 28px; } .s2 .titre p { margin: 0; }
 }
 @media (prefers-reduced-motion: no-preference) { .choix span { transition: background .15s, color .15s; } }
