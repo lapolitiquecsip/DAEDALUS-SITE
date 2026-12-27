@@ -6,7 +6,7 @@
 window.DAEDALUS = {
   // Textes affichés sur le site
   prix_mise_en_place: "900 €", // section « Les prix »
-  prix_suivi: "99 €",          // par mois
+  prix_suivi: "89 €",          // par mois
   mention_prix: "",       // ex. "Prix hors taxes." ou "TVA non applicable, article 293 B du CGI."
   role_hippolyte: "Cofondateur",     // ex. "Cadrage et relation client"
   role_gabriel: "Cofondateur",       // ex. "Construction des automatisations"
