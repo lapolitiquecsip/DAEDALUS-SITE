@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <title>Planche de maquette</title>
-<!-- L'image jointe aux mails : la vraie maquette, sur ordinateur et sur téléphone. ?m=<jeton> ou ?metier=<clé>, &style=0|1|2. Photographiée en 1600 × 1020 par ~/lpcs/prospection/image_site.py -->
+<!-- L'image jointe aux mails : la vraie maquette, sur ordinateur et sur téléphone. ?m=<jeton> ou ?metier=<clé>, &style=0|1|2. Photographiée en 1600 × 1060 par ~/lpcs/prospection/image_site.py -->
 <style>
 @font-face { font-family: Funnel; font-weight: 300 800; src: url(assets/fonts/funnel-sans-latin-wght-normal.woff2) format('woff2'); }
 @font-face { font-family: Bebas; src: url(assets/fonts/bebas-neue-latin-400-normal.woff2) format('woff2'); }
-* { box-sizing: border-box; } body { margin: 0; width: 1600px; height: 1020px; overflow: hidden; position: relative; background: var(--fond, #ddd); font-family: Funnel, sans-serif; color: var(--encre, #111); }
+* { box-sizing: border-box; } body { margin: 0; width: 1600px; height: 1060px; overflow: hidden; position: relative; background: var(--fond, #ddd); font-family: Funnel, sans-serif; color: var(--encre, #111); }
 iframe { border: 0; display: block; transform-origin: 0 0; background: #fff; }
 .ecran { position: absolute; left: 56px; top: 56px; width: 1240px; height: 807px; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 50px 90px -30px var(--ombre), 0 12px 28px -12px var(--ombre); }
 .barre { height: 38px; background: #fff; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid #e6e6e6; } .barre i { width: 11px; height: 11px; border-radius: 50%; background: #d3d3d3; }
 .ecran iframe { width: 1440px; height: 893px; transform: scale(.86112); }
-.tel { position: absolute; right: 50px; top: 252px; width: 344px; height: 716px; border-radius: 52px; background: #0c0c0e; padding: 11px; box-shadow: 0 50px 80px -24px var(--ombre), 0 10px 26px -8px var(--ombre); } .tel div { width: 322px; height: 694px; border-radius: 42px; overflow: hidden; background: #fff; }
+.tel { position: absolute; right: 50px; top: 268px; width: 344px; height: 716px; border-radius: 52px; background: #0c0c0e; padding: 11px; box-shadow: 0 50px 80px -24px var(--ombre), 0 10px 26px -8px var(--ombre); } .tel div { width: 322px; height: 694px; border-radius: 42px; overflow: hidden; background: #fff; }
 .tel iframe { width: 390px; height: 841px; transform: scale(.82564); }
-footer { position: absolute; left: 56px; bottom: 44px; right: 436px; display: flex; justify-content: space-between; align-items: flex-end; } footer b { display: block; font-size: 34px; line-height: 1.15; font-weight: 600; letter-spacing: -.02em; } footer span { font-size: 19px; line-height: 1.4; } footer strong { font: 400 34px/1 Bebas, sans-serif; letter-spacing: .02em; }
+footer { position: absolute; left: 56px; bottom: 40px; right: 436px; display: flex; justify-content: space-between; align-items: flex-end; } footer b { display: block; font-size: 34px; line-height: 1.15; font-weight: 600; letter-spacing: -.02em; } footer span { font-size: 19px; line-height: 1.4; } footer strong { font: 400 34px/1 Bebas, sans-serif; letter-spacing: .02em; }
 </style>
 </head>
 <body>
@@ -28,8 +28,11 @@ footer { position: absolute; left: 56px; bottom: 44px; right: 436px; display: fl
   const pret = f => { const d = f.contentDocument; return d && d.querySelector('.hero') && d.fonts.status === 'loaded' && [...d.querySelectorAll('.hero img')].every(i => i.complete && i.naturalWidth); };
   const attente = setInterval(() => {
     if (!pret(o) || !pret(t)) return; clearInterval(attente);
-    const c = getComputedStyle(o.contentDocument.documentElement), v = n => c.getPropertyValue(n).trim(), clair = !o.contentDocument.body.classList.contains('s1'), r = document.body.style;
-    r.setProperty('--fond', clair ? `color-mix(in srgb, ${v('--c2')} 86%, ${v('--c1')})` : v('--c1')); r.setProperty('--encre', clair ? v('--c1') : '#fff'); r.setProperty('--ombre', clair ? `color-mix(in srgb, ${v('--c1')} 55%, transparent)` : 'rgba(0,0,0,.6)');
+    const c = getComputedStyle(o.contentDocument.documentElement), v = n => c.getPropertyValue(n).trim(), k = o.contentDocument.body.classList, clair = k.contains('s0'), r = document.body.style;
+    r.setProperty('--fond', clair ? `color-mix(in srgb, ${v('--c2')} 88%, ${v('--c4')})` : k.contains('s1') ? v('--c1') : v('--c4')); r.setProperty('--encre', clair ? v('--c1') : '#fff'); r.setProperty('--ombre', clair ? `color-mix(in srgb, ${v('--c1')} 55%, transparent)` : 'rgba(0,0,0,.6)');
+    // L'objet déborde de l'écran : même image, même place, on ne montre que ce qui dépasse sous le cadre.
+    const ob = o.contentDocument.querySelector('.objet'), b = ob.getBoundingClientRect(), z = .86112, bas = 56 + 38 + 769, w = b.width * z, h = b.height * z, x = 56 + b.x * z, y = 94 + b.y * z, d = document.createElement('div');
+    d.style.cssText = `position:absolute;overflow:hidden;left:0;right:0;top:${bas}px;height:120px`; d.innerHTML = `<img src="${ob.src}" alt="" style="position:absolute;left:${x}px;top:${y - bas}px;width:${w}px;height:${h}px;object-fit:contain;filter:drop-shadow(0 18px 14px rgb(0 0 0 / .35))">`; document.querySelector('.tel').before(d);
     document.getElementById('n').textContent = 'Exemple de site pour ' + o.contentDocument.title.replace(/, maquette par DAEDALUS$/, ''); document.title = 'planche prête';
   }, 100);
 </script>
