@@ -393,3 +393,9 @@ input[type=radio] ~ .option__case { border-radius: 50%; }
 @media (max-width: 999px) { .entete__nav { display: none; } }
 @media (max-width: 760px) { .section { scroll-margin-top: -40px; } .final .boutons .btn { width: 100%; } }
 .section__tete p, .chapeau, .note-section, .final p, .h2 { text-wrap: balance; }
+
+/* Nos services : quatre offres, une phrase chacune */
+.services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.service { display: flex; flex-direction: column; gap: 12px; padding: 32px; } .service .h3 { font-size: 40px; } .service p { color: var(--texte-2); max-width: 46ch; }
+.service .service__prix { margin-top: auto; padding-top: 14px; color: #fff; font-weight: 600; } .service__prix strong { color: var(--rose); } .service__prix a { margin-left: 10px; color: var(--rose); text-underline-offset: 4px; font-weight: 500; }
+@media (max-width: 760px) { .services { grid-template-columns: minmax(0, 1fr); } .service { padding: 24px; } .service .h3 { font-size: 34px; } .service__prix a { display: inline-block; margin-left: 0; } }

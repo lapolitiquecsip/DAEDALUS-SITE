@@ -8,8 +8,8 @@ window.DAEDALUS = {
   prix_mise_en_place: "900 €", // section « Les prix »
   prix_suivi: "99 €",          // par mois
   mention_prix: "",       // ex. "Prix hors taxes." ou "TVA non applicable, article 293 B du CGI."
-  role_hippolyte: "",     // ex. "Cadrage et relation client"
-  role_gabriel: "",       // ex. "Construction des automatisations"
+  role_hippolyte: "Cofondateur",     // ex. "Cadrage et relation client"
+  role_gabriel: "Cofondateur",       // ex. "Construction des automatisations"
   siret: "",              // pied de page et mentions légales
   ville: "",              // mentions légales
   email: "",              // contact
@@ -19,8 +19,8 @@ window.DAEDALUS = {
   whatsapp: "",
 
   // Photos : chemin vers l'image, ex. "assets/img/hippolyte.jpg"
-  photo_hippolyte: "",
-  photo_gabriel: "",
+  photo_hippolyte: "assets/img/hippolyte.jpg",
+  photo_gabriel: "assets/img/gabriel.jpg",
 
   // Mentions légales
   raison_sociale: "",     // ex. "DAEDALUS SAS" ou nom de l'entrepreneur individuel
