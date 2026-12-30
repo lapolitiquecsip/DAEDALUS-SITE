@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Aperçu Instagram</title>
+<!-- L'aperçu Instagram proposé sur WhatsApp : la page d'accueil et trois posts. ?m=<jeton>, ou ?metier=<clé> pour regarder un modèle. Photographié en 1200 × 1500 par ~/lpcs/prospection/image_site.py.
+     Jamais de faux abonnés, d'avis ni de chantiers : images et textes d'exemple, écrit sur l'image. -->
+<style>
+@font-face { font-family: Funnel; font-weight: 300 800; src: url(assets/fonts/funnel-sans-latin-wght-normal.woff2) format('woff2'); }
+@font-face { font-family: Bebas; src: url(assets/fonts/bebas-neue-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: Bodoni; font-weight: 400 900; src: url(assets/fonts/bodoni-moda.woff2) format('woff2'); }
+@font-face { font-family: Bricolage; font-weight: 200 800; src: url(assets/fonts/bricolage.woff2) format('woff2'); }
+@font-face { font-family: Marcellus; src: url(assets/fonts/marcellus.woff2) format('woff2'); }
+@font-face { font-family: Barlow; font-weight: 600; src: url(assets/fonts/barlow-condensed.woff2) format('woff2'); }
+* { box-sizing: border-box; } body { margin: 0; width: 1200px; height: 1500px; overflow: hidden; position: relative; background: var(--c1); font-family: Funnel, sans-serif; color: #fff; }
+h1 { position: absolute; left: 56px; top: 46px; right: 56px; margin: 0; font: var(--graisse) 62px/1.04 var(--titre); letter-spacing: -.01em; height: 132px; display: flex; align-items: center; text-wrap: balance; }
+.tel { position: absolute; left: 56px; top: 204px; width: 640px; height: 1196px; border-radius: 72px; background: #0b0b0d; padding: 15px; box-shadow: 0 50px 90px -20px rgb(0 0 0 / .55); }
+.page { height: 100%; border-radius: 58px; overflow: hidden; background: #fff; color: #111; }
+.haut { padding: 34px 30px 0; } .nom { font-size: 25px; font-weight: 700; text-align: center; white-space: nowrap; overflow: hidden; }
+.id { display: flex; gap: 26px; align-items: center; margin-top: 22px; } .rond { flex: none; width: 128px; height: 128px; border-radius: 50%; background: var(--c1); color: var(--c3); display: grid; place-items: center; font: var(--graisse) 58px/1 var(--titre); box-shadow: 0 0 0 5px #fff, 0 0 0 9px var(--c4); }
+.id b { display: block; font-size: 25px; line-height: 1.15; } .id span { display: block; font-size: 19px; color: #6b6b6b; margin-top: 5px; }
+.bio { font-size: 20.5px; line-height: 1.38; margin: 20px 0 0; min-height: 46px; } .bio i { font-style: normal; display: block; color: #555; }
+.boutons { display: flex; gap: 10px; margin-top: 18px; } .boutons span { flex: 1; text-align: center; font-size: 19px; font-weight: 650; padding: 12px 0; border-radius: 12px; background: #efefef; } .boutons span:first-child { background: var(--c4); color: #fff; }
+.unes { display: flex; justify-content: space-between; margin: 22px 0 20px; } .unes div { width: 128px; text-align: center; font-size: 17px; } .unes p { width: 86px; height: 86px; border-radius: 50%; margin: 0 auto 8px; border: 4px solid #fff; outline: 2px solid #d0d0d0; background-size: cover; background-position: center; }
+.grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; } .grille .post { aspect-ratio: 1 / 1.08; }
+.post { position: relative; overflow: hidden; background: var(--c1); color: #fff; container-type: inline-size; } .post > img.fond { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.post .voile { position: absolute; inset: 0; background: linear-gradient(transparent 30%, color-mix(in srgb, var(--c1) 92%, transparent)); }
+.post strong { position: absolute; left: 8cqw; right: 8cqw; bottom: 8cqw; font: var(--graisse) calc(var(--corps) * 1cqw)/1.06 var(--titre); text-wrap: balance; }
+.post.uni { background: var(--c3); color: var(--c1); } .post.fonce { background: var(--c4); color: #fff; } .post .objet { position: absolute; right: -3cqw; top: 2cqw; width: 60cqw; height: 47cqw; object-fit: contain; filter: drop-shadow(0 3cqw 3cqw rgb(0 0 0 / .3)); }
+.cote { position: absolute; right: 56px; top: 204px; width: 408px; display: grid; gap: 22px; } .cote .post { height: 384px; border-radius: 22px; box-shadow: 0 30px 50px -22px rgb(0 0 0 / .6); }
+footer { position: absolute; left: 56px; right: 56px; bottom: 32px; display: flex; justify-content: space-between; align-items: center; font-size: 21px; } footer strong { font: 400 34px/1 Bebas, sans-serif; letter-spacing: .02em; }
+</style>
+</head>
+<body>
+<script>
+  // [couleurs, police, bio, bouton, stories à la une, six titres de posts]. Des conseils et des rubriques, jamais une promesse au nom du commerce.
+  const F = { bodoni: ['Bodoni', 500, 11.4], brico: ['Bricolage', 700, 11], marcel: ['Marcellus', 400, 11.4], barlow: ['Barlow', 600, 14.5] };
+  const M = {
+    hotel: [['#12302A', '#DDE8C0', '#1D6A54'], 'marcel', 'Hôtel', 'Votre chambre en ville, réservée en direct.', 'Réserver', ['Chambres', 'Matins', 'Quartier', 'Accès'], ['Une chambre, trois détails', 'Nos adresses à deux pas', 'Le matin, sans se presser', 'Un week-end ici : par où commencer ?', 'Derrière la réception', 'Réserver en direct']],
+    hotes: [['#34243F', '#F0CF9A', '#7A4A9C'], 'marcel', 'Maison d’hôtes', 'Quelques chambres et quelqu’un pour vous accueillir.', 'Réserver', ['Chambres', 'La table', 'Balades', 'Accès'], ['Une chambre, une histoire', 'Trois balades autour d’ici', 'La table du matin', 'Que faire quand il pleut ?', 'La maison au fil des saisons', 'Poser ses valises']],
+    vin: [['#3A0C1D', '#F0BFCB', '#A3183F'], 'bodoni', 'Domaine viticole', 'Le vin, de la vigne au verre.', 'Réserver une visite', ['Cuvées', 'Vigne', 'Chai', 'Visites'], ['La vigne en ce moment', 'Quel vin avec ce plat ?', 'Une journée au chai', 'Servir un vin à la bonne température', 'Lire une étiquette', 'Venir goûter']],
+    immo: [['#14304A', '#F4D88A', '#2A68A8'], 'brico', 'Agence immobilière', 'Acheter, vendre, louer : on vous explique tout.', 'Nous écrire', ['À vendre', 'À louer', 'Quartiers', 'Conseils'], ['La visite en 30 secondes', 'Vendre : les papiers à réunir', 'Un quartier, trois adresses', 'Première visite : quoi regarder ?', 'Acheter étape par étape', 'Parlons de votre projet']],
+    auto: [['#1A2350', '#FFB59A', '#3A50E0'], 'brico', 'Auto-école', 'Le permis, expliqué simplement.', 'S’inscrire', ['Code', 'Conduite', 'Examen', 'Infos'], ['Qui passe en premier ?', 'Le créneau en trois repères', 'Votre première leçon', 'Le piège du rond-point', 'Le jour de l’examen', 'On commence quand ?']],
+    sport: [['#15161B', '#D4FF3F', '#D8430F'], 'barlow', 'Salle de sport', 'Venez comme vous êtes. On s’occupe du reste.', 'Première séance', ['Planning', 'Conseils', 'La salle', 'Coachs'], ['La séance du lundi', 'Débuter sans se blesser', 'On s’entraîne ensemble', 'Trois mouvements à maîtriser', 'La salle, vue de l’intérieur', 'Votre première séance']],
+    garage: [['#8E2010', '#FFD23F', '#D12C17'], 'barlow', 'Garage', 'Entretien et réparation, avec des mots simples.', 'Prendre rendez-vous', ['Conseils', 'Atelier', 'Pneus', 'Infos'], ['Ce voyant s’allume ?', 'Vos pneus sont-ils usés ?', 'Dans l’atelier', 'Avant un long trajet', 'Ce bruit au freinage', 'Prendre rendez-vous']],
+    plombier: [['#0A3F5E', '#FFC861', '#0B7CB8'], 'brico', 'Plombier', 'Dépannage, eau chaude, salle de bains.', 'Appeler', ['Conseils', 'Chantiers', 'Urgences', 'Infos'], ['Une fuite ? Le premier geste', 'Protéger ses tuyaux du gel', 'Salle de bains : bien choisir', 'Où est votre vanne d’arrêt ?', 'Une intervention expliquée', 'Un souci ? Appelez']],
+    elec: [['#1B2548', '#FFE37A', '#3C52CC'], 'brico', 'Électricien', 'Panne, rénovation, borne : on vous explique.', 'Demander un devis', ['Conseils', 'Chantiers', 'Normes', 'Infos'], ['Ça disjoncte ? Le bon réflexe', 'Un tableau, expliqué', 'Bien placer ses prises', 'Quand faire vérifier chez soi ?', 'Un chantier, pas à pas', 'Un projet ? Écrivez-nous']],
+    menuisier: [['#46270F', '#E9C9A0', '#A65B22'], 'marcel', 'Menuisier', 'Du bois, sur mesure.', 'Décrire mon projet', ['Atelier', 'Bois', 'Chantiers', 'Conseils'], ['Du dessin à la pose', 'Quel bois pour quel usage ?', 'Dans l’atelier', 'Gagner de la place sous l’escalier', 'Entretenir un plan en bois', 'Votre projet commence ici']],
+    jardin: [['#1F4129', '#DCE8A8', '#35803D'], 'brico', 'Paysagiste', 'Des jardins pensés pour y vivre.', 'Montrer mon jardin', ['Saisons', 'Conseils', 'Terrasses', 'Chantiers'], ['Que faire au jardin ce mois-ci ?', 'Un jardin qui boit peu', 'Avant de tailler', 'Trois plantes pour l’ombre', 'Une allée, étape par étape', 'Parlons de votre jardin']],
+    optique: [['#0C3A4A', '#FFB3A3', '#0C7F8B'], 'brico', 'Opticien', 'Trouver la monture qui vous va.', 'Prendre rendez-vous', ['Montures', 'Conseils', 'Enfants', 'Solaire'], ['Quelle forme pour votre visage ?', 'Nettoyer ses verres sans les rayer', 'La monture de la semaine', 'Lire son ordonnance', 'Régler ses lunettes', 'Venez essayer']],
+    bijoux: [['#3F1528', '#EBCB8B', '#9A2258'], 'bodoni', 'Bijouterie', 'Des bijoux choisis, portés, transmis.', 'Prendre rendez-vous', ['Bagues', 'Atelier', 'Conseils', 'Cadeaux'], ['La pièce de la semaine', 'Trouver sa taille de bague', 'La main et l’outil', 'Raviver un bijou chez soi', 'Or jaune, or blanc, or rose', 'Un bijou à imaginer ?']],
+    meubles: [['#542611', '#BFE0D8', '#AE5222'], 'marcel', 'Magasin de meubles', 'S’asseoir, toucher, puis choisir.', 'Venir au magasin', ['Salon', 'Tissus', 'Idées', 'Infos'], ['La pièce de la semaine', 'Quelle taille de canapé ?', 'Marier trois matières', 'Un petit salon qui respire', 'Entretenir un tissu', 'Venez l’essayer']],
+    beaute: [['#552036', '#F3C6CF', '#AE3F6B'], 'bodoni', 'Institut de beauté', 'Une heure rien que pour vous.', 'Réserver', ['Soins', 'Conseils', 'L’institut', 'Offrir'], ['Le soin du moment', 'La routine du soir en 3 gestes', 'Entrez, on vous attend', 'Le rituel de la saison', 'Avant votre rendez-vous', 'Les créneaux de la semaine']],
+    photo: [['#161D26', '#F2C08F', '#3B5B7A'], 'bodoni', 'Photographe', 'Garder ce jour, tel qu’il était.', 'Parler de mon projet', ['Séries', 'Coulisses', 'Conseils', 'Infos'], ['Une image, son histoire', 'Que porter pour une séance ?', 'Dans les coulisses', 'La plus belle lumière du jour', 'Préparer sa séance', 'Parlons de votre projet']]
+  };
+  // Un institut qui porte « nail » ou « ongle » dans son nom : on parle ongles, pas massages.
+  const ONGLES = [['#552036', '#F3C6CF', '#AE3F6B'], 'bodoni', 'Ongles et manucure', 'Vos ongles, soignés jusqu’au bout.', 'Réserver', ['Couleurs', 'Conseils', 'Poses', 'Offrir'], ['La couleur du moment', 'Faire tenir sa manucure', 'Prenez une heure', 'Quelle forme pour vos mains ?', 'Prendre soin de ses cuticules', 'Les créneaux de la semaine']];
+  const CLE = { 'hôtel': 'hotel', "maison d'hôtes": 'hotes', 'domaine viticole': 'vin', 'agence immobilière': 'immo', 'auto-école': 'auto', 'salle de sport': 'sport', garage: 'garage', plombier: 'plombier', 'électricien': 'elec', menuisier: 'menuisier', paysagiste: 'jardin', opticien: 'optique', bijouterie: 'bijoux', 'magasin de meubles': 'meubles', 'institut de beauté': 'beaute', photographe: 'photo' };
+  const e = s => String(s ?? '').replace(/ ([:?!])/g, '\u00a0$1').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function rendre(k, x) {
+    const d = k === 'beaute' && /nail|ongle|manucure/i.test(x.entreprise) ? ONGLES : M[k], [c, f, metier, bio, bouton, unes, T] = d, r = document.documentElement.style, P = F[f];
+    r.setProperty('--c1', c[0]); r.setProperty('--c3', c[1]); r.setProperty('--c4', c[2]); r.setProperty('--titre', P[0]); r.setProperty('--graisse', P[1]); r.setProperty('--corps', P[2]);
+    const ph = n => `assets/img/maquettes/${k}${n}.jpg`, ob = n => `assets/img/objets/${k}-${n}.webp`;
+    const photo = (n, t) => `<div class="post"><img class="fond" src="${ph(n)}" alt="">${t ? `<div class="voile"></div><strong>${e(t)}</strong>` : ''}</div>`;
+    const uni = (n, t, cl) => `<div class="post ${cl}"><img class="objet" src="${ob(n)}" alt=""><strong>${e(t)}</strong></div>`;
+    const compte = x.entreprise.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '.').replace(/^\.|\.$/g, '').slice(0, 30);
+    document.body.innerHTML = `<h1><span>${e(x.entreprise)}, sur Instagram</span></h1>
+      <div class="tel"><div class="page"><div class="haut"><div class="nom">${e(compte)}</div>
+        <div class="id"><div class="rond">${e(x.entreprise.trim()[0].toUpperCase())}</div><div><b>${e(x.entreprise)}</b><span>${e(metier)}${x.ville ? ' à ' + e(x.ville) : ''}</span></div></div>
+        <p class="bio">${e(bio)}${x.adresse ? `<i>${e(x.adresse)}</i>` : ''}</p>
+        <div class="boutons"><span>${e(bouton)}</span><span>Contacter</span></div>
+        <div class="unes">${unes.map((u, i) => `<div><p style="background-image:url(${ph(i)})"></p>${e(u)}</div>`).join('')}</div></div>
+        <div class="grille">${photo(0, T[0])}${uni('a', T[1], 'uni')}${photo(1)}${uni('b', T[3], 'fonce')}${photo(2, T[2])}${photo(3, T[4])}${photo(3)}${uni('a', T[5], 'fonce')}${photo(0)}</div></div></div>
+      <div class="cote">${uni('a', T[1], 'uni')}${photo(2, T[2])}${uni('b', T[3], 'fonce')}</div>
+      <footer><span>Exemple de page, images et textes d’illustration.</span><strong>DAEDALUS</strong></footer>`;
+    Promise.all([document.fonts.load(`${P[1]} 20px ${P[0]}`), document.fonts.load('20px Funnel'), document.fonts.load('20px Bebas'), ...[...document.images].map(i => i.complete && i.naturalWidth || new Promise((ok, non) => { i.onload = ok; i.onerror = non; }))]).then(() => { document.title = 'planche prête'; });
+  }
+  const p = new URLSearchParams(location.search), m = p.get('m');
+  if (m) fetch('https://rsudvwqgjesswmssqcvi.supabase.co/functions/v1/maquette?m=' + encodeURIComponent(m)).then(async r => { const x = await r.json(); if (!r.ok || !M[CLE[x.activite]]) throw 0; rendre(CLE[x.activite], x); }).catch(() => { document.body.textContent = 'Aperçu introuvable.'; });
+  else rendre(M[p.get('metier')] ? p.get('metier') : 'beaute', { entreprise: p.get('nom') || 'Nom du commerce', ville: p.get('ville') || 'Nantes' });
+</script>
+</body>
+</html>
