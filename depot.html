@@ -32,6 +32,9 @@ section { margin-top: 38px; } #envois { display: grid; gap: 8px; margin-top: 14p
 #grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; margin-top: 14px; } @media (min-width: 700px) { #grille { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; } }
 .m { position: relative; aspect-ratio: 1; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: #2A1F26; } .m img { width: 100%; height: 100%; object-fit: cover; display: block; } .m em { position: absolute; left: 6px; bottom: 6px; padding: 2px 8px; border-radius: 99px; background: rgb(6 4 7 / .78); font-style: normal; font-size: 12px; font-weight: 600; } .m .nomf { display: grid; place-items: center; height: 100%; padding: 8px; font-size: 12px; overflow-wrap: anywhere; }
 dialog { width: min(560px, calc(100vw - 24px)); max-height: 92vh; padding: 14px; border: 0; border-radius: 26px; background: #181216; color: inherit; } dialog::backdrop { background: rgb(0 0 0 / .8); } dialog img { display: block; max-width: 100%; max-height: 56vh; margin: 0 auto; border-radius: 16px; } dialog .bas { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; padding: 0 8px; } dialog p { padding: 12px 8px 0; overflow-wrap: anywhere; }
+#zone-posts { margin-top: 30px; } .post { margin-top: 16px; padding: 16px; border-radius: 26px; background: #181216; } @media (min-width: 700px) { .post { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 22px; align-items: start; } }
+.defile { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 16px; } .defile img { width: 100%; flex: none; scroll-snap-align: center; border-radius: 16px; display: block; } .defile.plus img { width: 88%; } .post video { display: block; width: 100%; max-height: 70vh; border-radius: 16px; background: #000; }
+.post h3 { margin: 14px 0 0; font-size: 18px; font-weight: 650; overflow-wrap: anywhere; } .post .quand { font-size: 14px; color: #FFB3D1; } .post .txt { margin-top: 10px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; color: #D9CBD2; } .post .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -41,6 +44,7 @@ dialog { width: min(560px, calc(100vw - 24px)); max-height: 92vh; padding: 14px;
   <h1 id="titre">Vos photos et vidéos</h1>
   <p class="sous" id="sous" role="status">Ouverture de votre espace…</p>
   <div id="espace" hidden>
+    <section id="zone-posts" hidden><h2 id="titre-posts"></h2><p class="petit" id="sous-posts"></p><div id="posts"></div></section>
     <button type="button" id="ajouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>Ajouter des photos ou des vidéos</b><span>Plusieurs à la fois, c’est possible</span></button>
     <input type="file" id="fichiers" accept="image/*,video/*" multiple hidden>
     <p class="petit">En les ajoutant, vous nous autorisez à les utiliser dans vos publications, et vous confirmez avoir l’accord des personnes que l’on reconnaît. 500 Mo au plus par fichier.</p>
@@ -53,15 +57,27 @@ dialog { width: min(560px, calc(100vw - 24px)); max-height: 92vh; padding: 14px;
 <script>
 const BASE = 'https://rsudvwqgjesswmssqcvi.supabase.co', CLE = location.hash.slice(1), $ = i => document.getElementById(i), tactile = matchMedia('(pointer: coarse)').matches;
 const ech = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), pause = ms => new Promise(ok => setTimeout(ok, ms));
-let medias = [], envois = [], lot = [], actifs = 0, verrou = null;
+let posts = [], medias = [], envois = [], lot = [], actifs = 0, verrou = null;
 async function appel(corps) {
   const r = await fetch(BASE + '/functions/v1/depot-client', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cle: CLE, ...corps }) }), j = await r.json().catch(() => ({}));
   if (!r.ok) throw Object.assign(new Error(j.erreur || 'Service indisponible. Réessayez dans un instant.'), { code: r.status }); return j;
 }
 async function charger() {
   const j = await appel({ action: 'etat' }); medias = j.medias; $('titre').textContent = j.nom;
-  $('sous').textContent = 'Déposez ici vos photos et vidéos. On s’en sert pour préparer vos publications.'; $('espace').hidden = false; grille();
+  $('sous').textContent = 'Déposez ici vos photos et vidéos. On s’en sert pour préparer vos publications.'; $('espace').hidden = false; grille(); voirPosts();
 }
+// Ses publications : celles qui attendent son accord, puis les prochaines déjà d'accord.
+async function voirPosts() { try { posts = (await appel({ action: 'posts' })).posts; } catch { return; } rendrePosts(); }
+function rendrePosts() {
+  const A = posts.filter(p => p.etat === 'client'), L = [...A, ...posts.filter(p => p.etat !== 'client')]; $('zone-posts').hidden = !L.length;
+  $('titre-posts').textContent = A.length ? (A.length > 1 ? `${A.length} publications attendent votre accord` : 'Une publication attend votre accord') : 'Vos prochaines publications'; $('sous-posts').textContent = A.length ? 'Rien n’est mis en ligne sans votre accord.' : 'Vous les avez toutes validées, merci.';
+  $('posts').innerHTML = L.map(p => `<article class="post" data-id="${p.id}"><div>${p.video ? `<video src="${ech(p.video)}" ${p.images[0] ? `poster="${ech(p.images[0])}"` : ''} controls playsinline preload="none"></video>` : `<div class="defile ${p.images.length > 1 ? 'plus' : ''}" tabindex="0" aria-label="Images de la publication">${p.images.map((u, i) => `<img src="${ech(u)}" alt="Image ${i + 1} sur ${p.images.length}" loading="lazy">`).join('')}</div>`}</div><div><h3>${ech(p.titre)}</h3><p class="quand">Prévue le ${new Date(p.prevu_le).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}</p><p class="txt">${ech(p.legende)}</p>${p.etat === 'client' ? '<div class="actions"><button type="button" class="bouton" data-a="oui">Ça me va</button><button type="button" class="lien" data-a="non">Demander un changement</button></div><div class="avis" hidden><label>Qu’aimeriez-vous changer ?<textarea maxlength="1000"></textarea></label><button type="button" class="bouton" data-a="envoyer">Envoyer</button></div><p class="petit" role="status"></p>' : '<p class="petit">Vous êtes d’accord</p>'}</div></article>`).join('');
+}
+$('posts').onclick = async e => {
+  const b = e.target.closest('[data-a]'); if (!b) return; const z = b.closest('.post'), p = posts.find(x => x.id === z.dataset.id), t = z.querySelector('textarea'), dire = m => { z.querySelector('[role=status]').textContent = m; };
+  if (b.dataset.a === 'non') { z.querySelector('.avis').hidden = false; return t.focus(); } const ok = b.dataset.a === 'oui'; if (!ok && !t.value.trim()) return t.focus(); b.disabled = true;
+  try { await appel({ action: 'avis', id: p.id, ok, retour: t.value.trim() }); if (ok) { p.etat = 'valide'; rendrePosts(); } else { posts = posts.filter(x => x !== p); z.innerHTML = '<p>C’est noté, merci. Nous vous la remontrons dès qu’elle est corrigée.</p>'; } } catch (x) { b.disabled = false; dire(x.message); }
+};
 function grille() {
   $('zone-grille').hidden = !medias.length; $('titre-grille').textContent = `Déjà déposé (${medias.length})`;
   $('grille').innerHTML = medias.map(m => `<button type="button" class="m" data-id="${m.id}" aria-label="Voir ${ech(m.nom)}">${m.vue ? `<img src="${ech(m.vue)}" alt="" loading="lazy">` : `<span class="nomf">${ech(m.nom)}</span>`}${m.fait ? '<em>Utilisée</em>' : m.video ? '<em>Vidéo</em>' : ''}</button>`).join('');
