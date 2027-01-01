@@ -118,7 +118,7 @@ async function un(e) {
     if (mini && !e.minie) { await requete('PUT', p.mini.url, { 'Content-Type': 'image/jpeg' }, mini).catch(() => {}); e.minie = true; }
     for (let k = 0; ; k++) try { await appel({ action: 'terminer', id: p.id, mini: mini ? p.mini.chemin : '' }); break; } catch (x) { if (k > 3) throw x; await pause(1200 * (k + 1)); }
     e.fini = true; lot.push(p.id); medias.unshift({ id: p.id, nom, video: p.type.startsWith('video/'), note: '', fait: false, vue: e.vue || null }); grille();
-  } catch (x) { if (!e.arrive) e.place = null; e.sec = x.code === 400 || x.code === 429; e.erreur = e.sec ? x.message : 'L’envoi a été coupé.'; }
+  } catch (x) { if (!e.arrive) e.place = null; e.sec = [400, 413, 429].includes(x.code); e.erreur = x.code === 413 ? 'Ce fichier est trop lourd. Envoyez une version plus courte.' : e.sec ? x.message : 'L’envoi a été coupé.'; }
 }
 async function tourner() {
   if (!verrou && navigator.wakeLock) navigator.wakeLock.request('screen').then(v => { verrou = v; }).catch(() => {});
